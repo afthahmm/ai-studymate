@@ -2379,7 +2379,7 @@
         { id: 'admin', label: 'Admin Dashboard', short: 'Admin', icon: 'shield', adminOnly: true },
       ];
 
-      const visibleRoutes = () => ROUTES.filter(r => !r.adminOnly || (!state.isDemo && state.user?.role === 'admin'));
+      const visibleRoutes = () => ROUTES.filter(r => !r.adminOnly || (!state.isDemo && (state.user?.email || '').toLowerCase() === 'afthahbinrafi.official@gmail.com'));
 
       const buildNav = () => {
         $('#sidebarNav').innerHTML = visibleRoutes().map(r => `
@@ -4393,13 +4393,7 @@
       syncNotifBadge();
       if (sbClient) { loadGlobalFromSupabase(); }
       if (isAdminPath()) {
-        if (!state.isDemo && state.inWorkspace && state.user?.role === 'admin') {
-          enterWorkspace('admin');
-        } else {
-          pendingAdminRoute = true;
-          openAuth('signin');
-          toast('Sign in with your admin account to open /admin', 'info');
-        }
+        try { window.location.replace('/admin.html'); } catch {}
       } else if (state.inWorkspace) {
         enterWorkspace(state.route);
       }

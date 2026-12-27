@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -326,7 +326,7 @@
       <form id="adminLoginForm" class="stack" style="gap:13px;">
         <div class="field">
           <label for="adminEmail">Super Admin Email</label>
-          <input class="input" id="adminEmail" type="email" autocomplete="email" value="afthahbinrafi.official@gmail.com" required />
+          <input class="input" id="adminEmail" type="email" autocomplete="email" value="afthahbinrafi.official@gmail.com" readonly style="opacity:0.88;cursor:not-allowed;" required />
         </div>
         <div class="field">
           <label for="adminPassword">Password</label>
@@ -427,8 +427,8 @@
       };
 
       // Theme
-      let theme = 'light';
-      try { theme = localStorage.getItem(THEME_KEY) || 'light'; } catch {}
+      let theme = 'dark';
+      try { theme = localStorage.getItem(THEME_KEY) || 'dark'; } catch {}
       const applyTheme = () => {
         document.documentElement.setAttribute('data-theme', theme);
         $('#metaThemeColor').setAttribute('content', theme === 'dark' ? '#070b14' : '#eef3fa');
@@ -749,8 +749,13 @@
         const btn = $('#adminLoginBtn');
         errBox.hidden = true;
 
-        if (!email || !password) {
-          errBox.textContent = 'Enter your email and password.';
+        if (email !== SUPER_ADMIN_EMAIL) {
+          errBox.textContent = 'Access denied. Only afthahbinrafi.official@gmail.com is authorized for Admin Console.';
+          errBox.hidden = false;
+          return;
+        }
+        if (!password) {
+          errBox.textContent = 'Enter your Supabase password.';
           errBox.hidden = false;
           return;
         }
@@ -775,7 +780,7 @@
             profile = pr?.data || null;
           } catch {}
 
-          const isAllowed = email === SUPER_ADMIN_EMAIL || profile?.role === 'admin';
+          const isAllowed = email === SUPER_ADMIN_EMAIL;
           if (!isAllowed) {
             try { await sbClient.auth.signOut(); } catch {}
             errBox.textContent = 'Access denied. Only the Super Admin account can enter this console.';
@@ -801,9 +806,6 @@
           const email = (data?.session?.user?.email || '').toLowerCase();
           if (email === SUPER_ADMIN_EMAIL) {
             enterConsole(email);
-          } else if (data?.session?.user?.id) {
-            const pr = await sbClient.from('profiles').select('role').eq('id', data.session.user.id).maybeSingle();
-            if (pr?.data?.role === 'admin') enterConsole(email);
           }
         } catch {}
       })();
