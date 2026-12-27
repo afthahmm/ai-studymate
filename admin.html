@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#eef3fa" id="metaThemeColor" />
+  <title>AI StudyMate — Admin Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+  <style>
+    :root {
+      --bg: #eef3fa;
+      --glass: rgba(255, 255, 255, 0.72);
+      --glass-strong: rgba(255, 255, 255, 0.90);
+      --border: rgba(15, 23, 42, 0.10);
+      --border-strong: rgba(15, 23, 42, 0.18);
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
+      --accent-1: #4f46e5;
+      --accent-2: #0ea5e9;
+      --accent-grad: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%);
+      --ok: #059669;
+      --ok-soft: rgba(16, 185, 129, 0.14);
+      --warn: #d97706;
+      --warn-soft: rgba(245, 158, 11, 0.16);
+      --err: #dc2626;
+      --err-soft: rgba(239, 68, 68, 0.14);
+      --orb-1: rgba(99, 102, 241, 0.22);
+      --orb-2: rgba(14, 165, 233, 0.20);
+      --orb-3: rgba(168, 85, 247, 0.15);
+      --shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+      --shadow-sm: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --radius-pill: 999px;
+    }
+    html[data-theme="dark"] {
+      --bg: #070b14;
+      --glass: rgba(15, 23, 42, 0.58);
+      --glass-strong: rgba(15, 23, 42, 0.84);
+      --border: rgba(255, 255, 255, 0.13);
+      --border-strong: rgba(255, 255, 255, 0.24);
+      --text: #f8fafc;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --accent-1: #6366f1;
+      --accent-2: #38bdf8;
+      --accent-grad: linear-gradient(135deg, #6366f1 0%, #38bdf8 100%);
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.16);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.16);
+      --err: #f87171;
+      --err-soft: rgba(248, 113, 113, 0.16);
+      --orb-1: rgba(99, 102, 241, 0.34);
+      --orb-2: rgba(56, 189, 248, 0.24);
+      --orb-3: rgba(192, 132, 252, 0.20);
+      --shadow: 0 22px 60px rgba(2, 6, 23, 0.55);
+      --shadow-sm: 0 8px 24px rgba(2, 6, 23, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .brand-text {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    /* Ambient Aurora Orbs */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 460px; height: 460px; background: var(--orb-1); top: -120px; left: -120px; }
+    .orb-2 { width: 420px; height: 420px; background: var(--orb-2); bottom: -140px; right: -100px; animation-delay: -6s; }
+    .orb-3 { width: 320px; height: 320px; background: var(--orb-3); top: 40%; left: 55%; animation-delay: -11s; }
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(35px, -25px) scale(1.08); }
+    }
+
+    .glass {
+      background: var(--glass);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    .card-pad { padding: 20px; }
+    .stack { display: flex; flex-direction: column; gap: 14px; }
+    .row { display: flex; align-items: center; gap: 10px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .wrap { flex-wrap: wrap; }
+    .small { font-size: 12.5px; }
+    .muted { color: var(--muted); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      font: 600 13.5px/1 'Inter', sans-serif;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+      text-decoration: none;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .btn-sm { padding: 8px 12px; font-size: 12.5px; border-radius: 10px; }
+    .btn-primary {
+      background: var(--accent-grad);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.28);
+    }
+    .btn-glass {
+      background: var(--glass-strong);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-danger {
+      background: var(--err-soft);
+      color: var(--err);
+      border-color: rgba(220, 38, 38, 0.25);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--glass-strong);
+      color: var(--text-soft);
+      white-space: nowrap;
+    }
+    .pill-accent { background: rgba(79, 70, 229, 0.12); color: var(--accent-1); border-color: rgba(79, 70, 229, 0.25); }
+    .pill-ok { background: var(--ok-soft); color: var(--ok); border-color: rgba(16, 185, 129, 0.28); }
+    .pill-warn { background: var(--warn-soft); color: var(--warn); border-color: rgba(245, 158, 11, 0.28); }
+    .pill-err { background: var(--err-soft); color: var(--err); border-color: rgba(239, 68, 68, 0.28); }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 12.5px; font-weight: 600; color: var(--text-soft); }
+    .input, .select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--glass-strong);
+      color: var(--text);
+      font: 500 13.5px/1.3 'Inter', sans-serif;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .input:focus, .select:focus {
+      border-color: var(--accent-1);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16);
+    }
+
+    /* Login Gate */
+    .gate-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .gate-card {
+      width: 100%;
+      max-width: 440px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--accent-grad);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 10px 22px rgba(79, 70, 229, 0.30);
+    }
+    .error-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--err-soft);
+      color: var(--err);
+      font-size: 12.5px;
+      font-weight: 500;
+      border: 1px solid rgba(220, 38, 38, 0.22);
+    }
+
+    /* Console Shell */
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 18px 48px;
+    }
+    .topbar {
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 620px; }
+    th, td { padding: 11px 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+    .item-card {
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--glass-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .code-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--glass-strong);
+      color: var(--text);
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .toast-stack {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 1200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: calc(100vw - 32px);
+    }
+    .toast {
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--glass-strong);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .toast.ok { border-color: rgba(16, 185, 129, 0.45); color: var(--ok); }
+    .toast.err { border-color: rgba(239, 68, 68, 0.45); color: var(--err); }
+    .toast.warn { border-color: rgba(245, 158, 11, 0.45); color: var(--warn); }
+
+    @media (max-width: 820px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .gate-card { padding: 22px; }
+      .shell { padding: 12px 12px 36px; }
+      .topbar { padding: 12px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- DEDICATED SUPER ADMIN SIGN-IN PAGE -->
+  <main id="adminLoginGate" class="gate-wrap">
+    <div class="glass gate-card stack" style="gap:18px;">
+      <div class="row-between">
+        <div class="row" style="gap:12px;">
+          <div class="brand-icon" aria-hidden="true">A</div>
+          <div>
+            <div class="brand-text" style="font-size:19px;font-weight:800;">Admin Console</div>
+            <div class="small muted">AI StudyMate · Super Admin Only</div>
+          </div>
+        </div>
+        <button class="btn btn-glass btn-sm" id="gateThemeBtn" type="button" title="Toggle theme">🌙</button>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <span class="pill pill-accent">Separate Admin Portal</span>
+        <span class="pill pill-ok" id="sbStatusPill">Supabase Ready</span>
+      </div>
+
+      <form id="adminLoginForm" class="stack" style="gap:13px;">
+        <div class="field">
+          <label for="adminEmail">Super Admin Email</label>
+          <input class="input" id="adminEmail" type="email" autocomplete="email" value="afthahbinrafi.official@gmail.com" required />
+        </div>
+        <div class="field">
+          <label for="adminPassword">Password</label>
+          <input class="input" id="adminPassword" type="password" autocomplete="current-password" placeholder="Enter your Supabase account password" required />
+        </div>
+        <div id="adminLoginError" class="error-box" hidden></div>
+        <button class="btn btn-primary" id="adminLoginBtn" type="submit" style="width:100%;padding:12px 16px;">Unlock Admin Console →</button>
+      </form>
+
+      <div class="row-between wrap small muted" style="border-top:1px solid var(--border);padding-top:12px;">
+        <span>Authorized: <strong>afthahbinrafi.official@gmail.com</strong></span>
+        <button type="button" id="gateBackBtn" style="background:none;border:0;padding:0;color:var(--accent-1);font-weight:600;cursor:pointer;font-size:12.5px;">← Student site</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- DEDICATED ADMIN CONSOLE DASHBOARD -->
+  <main id="adminConsoleView" class="shell" hidden>
+    <header class="glass topbar">
+      <div class="row" style="gap:12px;">
+        <div class="brand-icon" aria-hidden="true">A</div>
+        <div>
+          <div class="brand-text" style="font-size:18px;font-weight:800;">AI StudyMate Admin</div>
+          <div class="small muted" id="adminSessionEmail">afthahbinrafi.official@gmail.com · Super Admin</div>
+        </div>
+      </div>
+      <div class="row wrap">
+        <button class="btn btn-glass btn-sm" id="consoleRefreshBtn" type="button">↻ Refresh Data</button>
+        <button class="btn btn-glass btn-sm" id="consoleThemeBtn" type="button" title="Toggle theme">🌙</button>
+        <button class="btn btn-glass btn-sm" id="consoleBackBtn" type="button">Student Site ↗</button>
+        <button class="btn btn-danger btn-sm" id="adminSignOutBtn" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <section class="grid-3" style="margin-bottom:16px;">
+      <div class="glass card-pad">
+        <div class="small muted">Registered Students</div>
+        <div id="kpiUsers" style="font-size:30px;font-weight:800;margin-top:4px;">0</div>
+      </div>
+      <div class="glass card-pad">
+        <div class="small muted">Active / Blocked</div>
+        <div id="kpiActiveBlocked" style="font-size:30px;font-weight:800;margin-top:4px;">0 <span class="small muted">/ 0 blocked</span></div>
+      </div>
+      <div class="glass card-pad">
+        <div class="small muted">Published Sources · Total XP</div>
+        <div id="kpiSourcesXp" style="font-size:30px;font-weight:800;margin-top:4px;">0 <span class="small muted">· 0 XP</span></div>
+      </div>
+    </section>
+
+    <div class="row wrap" style="margin-bottom:16px;">
+      <button class="btn btn-primary btn-sm" data-tab="users" type="button">Users</button>
+      <button class="btn btn-glass btn-sm" data-tab="resources" type="button">Sources &amp; Resources</button>
+      <button class="btn btn-glass btn-sm" data-tab="flags" type="button">Feature Flags</button>
+      <button class="btn btn-glass btn-sm" data-tab="setup" type="button">Super User SQL</button>
+    </div>
+
+    <section id="adminTabBody"></section>
+  </main>
+
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      // ================== CONFIG ==================
+      const SUPER_ADMIN_EMAIL = 'afthahbinrafi.official@gmail.com';
+      const SUPABASE_CONFIG = {
+        url: 'https://pisnkpuzozfdgavtftqn.supabase.co',
+        anonKey: 'sb_publishable_RD7pKwyaIfJ5PVp1QuefBQ_qgxKGWz7',
+      };
+      const THEME_KEY = 'ai_studymate_admin_theme_v1';
+      const DEFAULT_FLAGS = [
+        { key: 'photo_solver', label: 'Photo-to-Doubt Solver', description: 'Upload handwritten Maths/Physics or textbook photos in AI Tutor', enabled: true },
+        { key: 'visual_diagrams', label: 'Auto-Generated Flowcharts & Mind Maps', description: 'One-click visual diagrams inside Notes Maker', enabled: true },
+        { key: 'match_game', label: 'Flashcard Match Game', description: 'Timed match-the-pair mini-game', enabled: true },
+        { key: 'rewards_store', label: 'XP Rewards Store', description: 'Spend earned XP on Aurora mood themes, frames & shields', enabled: true },
+        { key: 'read_aloud', label: 'AI Tutor Read Aloud', description: 'Voice playback with Stop toggle in AI Tutor', enabled: true },
+      ];
+
+      let sbClient = null;
+      try {
+        if (window.supabase && typeof window.supabase.createClient === 'function') {
+          sbClient = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey, {
+            auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false },
+          });
+        }
+      } catch { sbClient = null; }
+
+      const $ = (sel, root = document) => root.querySelector(sel);
+      const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+      const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+
+      const toast = (msg, kind = 'ok') => {
+        const el = document.createElement('div');
+        el.className = 'toast ' + kind;
+        el.textContent = msg;
+        $('#toastStack').appendChild(el);
+        setTimeout(() => el.remove(), 3400);
+      };
+
+      // Theme
+      let theme = 'light';
+      try { theme = localStorage.getItem(THEME_KEY) || 'light'; } catch {}
+      const applyTheme = () => {
+        document.documentElement.setAttribute('data-theme', theme);
+        $('#metaThemeColor').setAttribute('content', theme === 'dark' ? '#070b14' : '#eef3fa');
+        const icon = theme === 'dark' ? '☀️' : '🌙';
+        if ($('#gateThemeBtn')) $('#gateThemeBtn').textContent = icon;
+        if ($('#consoleThemeBtn')) $('#consoleThemeBtn').textContent = icon;
+      };
+      const toggleTheme = () => {
+        theme = theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem(THEME_KEY, theme); } catch {}
+        applyTheme();
+      };
+      $('#gateThemeBtn').addEventListener('click', toggleTheme);
+      $('#consoleThemeBtn').addEventListener('click', toggleTheme);
+      applyTheme();
+
+      if (!sbClient) {
+        $('#sbStatusPill').className = 'pill pill-warn';
+        $('#sbStatusPill').textContent = 'Supabase Offline';
+      }
+
+      // State
+      let currentTab = 'users';
+      let usersList = [];
+      let resourcesList = [];
+      let flagsList = DEFAULT_FLAGS.map(f => ({ ...f }));
+      let userSearch = '';
+      let dataError = '';
+      let isLoading = false;
+      let signedInEmail = '';
+
+      const updateKpis = () => {
+        const total = usersList.length;
+        const blocked = usersList.filter(u => u.is_blocked).length;
+        const totalXp = usersList.reduce((acc, u) => acc + (Number(u.xp) || 0), 0);
+        $('#kpiUsers').textContent = String(total);
+        $('#kpiActiveBlocked').innerHTML = `${total - blocked} <span class="small muted">/ ${blocked} blocked</span>`;
+        $('#kpiSourcesXp').innerHTML = `${resourcesList.length} <span class="small muted">· ${totalXp} XP</span>`;
+      };
+
+      const fetchAllData = async () => {
+        isLoading = true;
+        dataError = '';
+        renderTab();
+        if (!sbClient) {
+          isLoading = false;
+          dataError = 'Supabase library could not load in this preview. Deploy to Vercel to manage live data.';
+          renderTab();
+          return;
+        }
+        try {
+          const [uRes, rRes, fRes] = await Promise.all([
+            sbClient.from('profiles').select('id, email, name, class_level, syllabus, xp, streak, role, is_blocked, created_at').order('created_at', { ascending: false }),
+            sbClient.from('resources').select('*').order('created_at', { ascending: false }),
+            sbClient.from('feature_flags').select('*'),
+          ]);
+          if (uRes.error) dataError = uRes.error.message;
+          usersList = Array.isArray(uRes.data) ? uRes.data : [];
+          resourcesList = Array.isArray(rRes.data) ? rRes.data : [];
+          if (Array.isArray(fRes.data) && fRes.data.length) {
+            const map = new Map(DEFAULT_FLAGS.map(f => [f.key, { ...f }]));
+            fRes.data.forEach(row => {
+              const prev = map.get(row.key) || { key: row.key, label: row.label || row.key, description: row.description || '' };
+              map.set(row.key, { ...prev, label: row.label || prev.label, enabled: row.enabled !== false });
+            });
+            flagsList = Array.from(map.values());
+          }
+        } catch (err) {
+          dataError = err?.message || 'Unable to load Supabase data.';
+        } finally {
+          isLoading = false;
+          updateKpis();
+          renderTab();
+        }
+      };
+
+      const renderTab = () => {
+        $$('[data-tab]').forEach(btn => {
+          btn.className = 'btn btn-sm ' + (btn.dataset.tab === currentTab ? 'btn-primary' : 'btn-glass');
+        });
+        const body = $('#adminTabBody');
+
+        if (currentTab === 'users') {
+          const q = userSearch.trim().toLowerCase();
+          const rows = usersList.filter(u => !q || `${u.name || ''} ${u.email || ''} ${u.syllabus || ''} ${u.class_level || ''}`.toLowerCase().includes(q));
+          body.innerHTML = `
+            <div class="glass card-pad stack">
+              <div class="row-between wrap">
+                <h3>Registered Student Accounts</h3>
+                <input class="input" id="userSearchInput" placeholder="Search name, email, board…" value="${escapeHtml(userSearch)}" style="max-width:260px;padding:8px 12px;" />
+              </div>
+              ${dataError ? `<div class="error-box">${escapeHtml(dataError)}</div>` : ''}
+              ${isLoading ? `<p class="small muted">Loading accounts from Supabase…</p>` : rows.length === 0 ? `<p class="small muted">No student accounts found yet.</p>` : `
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Student</th>
+                        <th>Board / Class</th>
+                        <th>XP / Streak</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th style="text-align:right;">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${rows.map(u => `
+                        <tr>
+                          <td>
+                            <div style="font-weight:600;">${escapeHtml(u.name || 'Student')}</div>
+                            <div class="small muted">${escapeHtml(u.email || '')}</div>
+                          </td>
+                          <td>${escapeHtml(u.syllabus || 'SCERT Kerala')} · ${escapeHtml(u.class_level || 'Class 10')}</td>
+                          <td>⚡ ${Number(u.xp) || 0} · 🔥 ${Number(u.streak) || 0}d</td>
+                          <td><span class="pill ${u.role === 'admin' ? 'pill-accent' : ''}">${escapeHtml(u.role || 'student')}</span></td>
+                          <td><span class="pill ${u.is_blocked ? 'pill-err' : 'pill-ok'}">${u.is_blocked ? 'Blocked' : 'Active'}</span></td>
+                          <td style="text-align:right;">
+                            ${(u.email || '').toLowerCase() === SUPER_ADMIN_EMAIL || u.role === 'admin'
+                              ? '<span class="small muted">Super Admin</span>'
+                              : `<button class="btn btn-sm ${u.is_blocked ? 'btn-primary' : 'btn-danger'}" data-block="${escapeHtml(u.id)}" data-state="${u.is_blocked ? '1' : '0'}" type="button">${u.is_blocked ? 'Unblock' : 'Block'}</button>`}
+                          </td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              `}
+            </div>
+          `;
+          const sIn = $('#userSearchInput', body);
+          if (sIn) {
+            sIn.addEventListener('input', (e) => {
+              userSearch = e.target.value;
+              const pos = e.target.selectionStart;
+              renderTab();
+              const next = $('#userSearchInput', body);
+              if (next) { next.focus(); try { next.setSelectionRange(pos, pos); } catch {} }
+            });
+          }
+          $$('[data-block]', body).forEach(btn => btn.addEventListener('click', async () => {
+            const uid = btn.dataset.block;
+            const nextBlocked = btn.dataset.state !== '1';
+            const u = usersList.find(x => String(x.id) === String(uid));
+            if (!u || !sbClient) return;
+            const { error } = await sbClient.from('profiles').update({ is_blocked: nextBlocked }).eq('id', uid);
+            if (error) { toast(error.message || 'Update failed', 'err'); return; }
+            u.is_blocked = nextBlocked;
+            updateKpis();
+            renderTab();
+            toast(`${u.name || u.email} ${nextBlocked ? 'blocked' : 'unblocked'}.`, nextBlocked ? 'warn' : 'ok');
+          }));
+          return;
+        }
+
+        if (currentTab === 'resources') {
+          body.innerHTML = `
+            <div class="grid-2" style="align-items:start;">
+              <form class="glass card-pad stack" id="resourceForm">
+                <h3>Add New Study Source</h3>
+                <div class="grid-2">
+                  <div class="field"><label for="rBoard">Syllabus</label><select class="select" id="rBoard"><option value="SCERT Kerala">SCERT Kerala</option><option value="CBSE">CBSE</option></select></div>
+                  <div class="field"><label for="rCat">Category</label><select class="select" id="rCat"><option value="Model Paper">Model Paper</option><option value="PYQ">PYQ</option><option value="Important Q">Important Q</option><option value="Formula">Formula</option></select></div>
+                </div>
+                <div class="grid-2">
+                  <div class="field"><label for="rClass">Class</label><select class="select" id="rClass"><option>Class 8</option><option>Class 9</option><option selected>Class 10</option><option>Class 11</option><option>Class 12</option></select></div>
+                  <div class="field"><label for="rSubj">Subject</label><input class="input" id="rSubj" value="Physics" required /></div>
+                </div>
+                <div class="field"><label for="rTitle">Title / Question</label><input class="input" id="rTitle" placeholder="e.g. SSLC Physics Model Paper 2026" required /></div>
+                <div class="field"><label for="rDesc">Description / Answer / Equation</label><input class="input" id="rDesc" placeholder="Short summary, answer key, or formula" /></div>
+                <div class="field"><label for="rUrl">Official URL (optional for Qs/Formulas)</label><input class="input" id="rUrl" type="url" placeholder="https://..." /></div>
+                <button class="btn btn-primary" type="submit">+ Publish Live</button>
+              </form>
+
+              <div class="glass card-pad stack">
+                <h3>Published Custom Sources (${resourcesList.length})</h3>
+                ${resourcesList.length === 0 ? `<p class="small muted">No custom sources published yet. Added resources show up automatically inside Model Papers and PYQ &amp; Imp Qs.</p>` : resourcesList.map(r => `
+                  <div class="item-card" style="align-items:flex-start;">
+                    <div class="stack" style="gap:4px;">
+                      <div class="row wrap" style="gap:6px;">
+                        <span class="pill pill-accent">${escapeHtml(r.board)}</span>
+                        <span class="pill">${escapeHtml(r.category)}</span>
+                        <span class="small muted">${escapeHtml(r.subject || '')}</span>
+                      </div>
+                      <div style="font-weight:600;font-size:13.5px;">${escapeHtml(r.title)}</div>
+                      ${r.description ? `<div class="small muted">${escapeHtml(r.description)}</div>` : ''}
+                    </div>
+                    <button class="btn btn-danger btn-sm" data-del="${escapeHtml(String(r.id))}" type="button">Delete</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          $('#resourceForm', body).addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!sbClient) { toast('Supabase unavailable here.', 'err'); return; }
+            const payload = {
+              board: $('#rBoard').value,
+              category: $('#rCat').value,
+              class_level: $('#rClass').value,
+              subject: $('#rSubj').value.trim() || 'General',
+              title: $('#rTitle').value.trim(),
+              description: $('#rDesc').value.trim(),
+              url: $('#rUrl').value.trim(),
+            };
+            const { data, error } = await sbClient.from('resources').insert(payload).select().single();
+            if (error) { toast(error.message || 'Publish failed', 'err'); return; }
+            resourcesList.unshift(data || payload);
+            updateKpis();
+            renderTab();
+            toast('Resource published live!', 'ok');
+          });
+          $$('[data-del]', body).forEach(btn => btn.addEventListener('click', async () => {
+            if (!sbClient) return;
+            const id = btn.dataset.del;
+            const { error } = await sbClient.from('resources').delete().eq('id', id);
+            if (error) { toast(error.message || 'Delete failed', 'err'); return; }
+            resourcesList = resourcesList.filter(r => String(r.id) !== String(id));
+            updateKpis();
+            renderTab();
+            toast('Resource deleted.', 'ok');
+          }));
+          return;
+        }
+
+        if (currentTab === 'flags') {
+          body.innerHTML = `
+            <div class="glass card-pad stack">
+              <h3>Global Feature Flags</h3>
+              <p class="small muted" style="margin:0;">Toggle features on or off across the live student web app via Supabase <code>feature_flags</code>.</p>
+              ${flagsList.map(f => `
+                <div class="item-card">
+                  <div>
+                    <div style="font-weight:600;">${escapeHtml(f.label)}</div>
+                    <div class="small muted">${escapeHtml(f.description || f.key)}</div>
+                  </div>
+                  <button class="btn btn-sm ${f.enabled ? 'btn-primary' : 'btn-glass'}" data-flag="${escapeHtml(f.key)}" type="button">${f.enabled ? 'Enabled' : 'Disabled'}</button>
+                </div>
+              `).join('')}
+            </div>
+          `;
+          $$('[data-flag]', body).forEach(btn => btn.addEventListener('click', async () => {
+            const flag = flagsList.find(f => f.key === btn.dataset.flag);
+            if (!flag || !sbClient) return;
+            const next = !flag.enabled;
+            const { error } = await sbClient.from('feature_flags').upsert({ key: flag.key, label: flag.label, description: flag.description || '', enabled: next });
+            if (error) { toast(error.message || 'Toggle failed', 'err'); return; }
+            flag.enabled = next;
+            renderTab();
+            toast(`${flag.label}: ${next ? 'Enabled' : 'Disabled'}`, 'ok');
+          }));
+          return;
+        }
+
+        // Super User SQL tab
+        const sqlSnippet = `update public.profiles set role = 'admin' where email = '${SUPER_ADMIN_EMAIL}';`;
+        body.innerHTML = `
+          <div class="glass card-pad stack">
+            <h3>Super Admin Setup SQL</h3>
+            <p class="small muted" style="margin:0;">Run this once in <strong>Supabase → SQL Editor</strong> after creating your account with <strong>${escapeHtml(SUPER_ADMIN_EMAIL)}</strong> so Supabase RLS grants you full admin read/write permissions:</p>
+            <div class="code-box" id="sqlSnippetBox">${escapeHtml(sqlSnippet)}</div>
+            <div class="row">
+              <button class="btn btn-primary btn-sm" id="copySqlBtn" type="button">Copy SQL</button>
+            </div>
+          </div>
+        `;
+        $('#copySqlBtn', body).addEventListener('click', () => {
+          const text = sqlSnippet;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => toast('SQL copied!', 'ok')).catch(() => fallbackCopy(text));
+          } else { fallbackCopy(text); }
+        });
+      };
+
+      const fallbackCopy = (text) => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); toast('SQL copied!', 'ok'); } catch { toast('Select & copy the SQL manually.', 'warn'); }
+        ta.remove();
+      };
+
+      $$('[data-tab]').forEach(btn => btn.addEventListener('click', () => {
+        currentTab = btn.dataset.tab;
+        renderTab();
+      }));
+      $('#consoleRefreshBtn').addEventListener('click', fetchAllData);
+      const goStudent = () => { try { window.location.assign(window.location.origin + '/'); } catch {} };
+      $('#gateBackBtn').addEventListener('click', goStudent);
+      $('#consoleBackBtn').addEventListener('click', goStudent);
+
+      const enterConsole = (email) => {
+        signedInEmail = email;
+        $('#adminSessionEmail').textContent = `${email} · Super Admin`;
+        $('#adminLoginGate').hidden = true;
+        $('#adminConsoleView').hidden = false;
+        fetchAllData();
+      };
+
+      const showLoginGate = () => {
+        $('#adminConsoleView').hidden = true;
+        $('#adminLoginGate').hidden = false;
+      };
+
+      $('#adminSignOutBtn').addEventListener('click', async () => {
+        try { if (sbClient) await sbClient.auth.signOut(); } catch {}
+        usersList = [];
+        resourcesList = [];
+        showLoginGate();
+        toast('Signed out of Admin Console.', 'ok');
+      });
+
+      $('#adminLoginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = $('#adminEmail').value.trim().toLowerCase();
+        const password = $('#adminPassword').value;
+        const errBox = $('#adminLoginError');
+        const btn = $('#adminLoginBtn');
+        errBox.hidden = true;
+
+        if (!email || !password) {
+          errBox.textContent = 'Enter your email and password.';
+          errBox.hidden = false;
+          return;
+        }
+        if (!sbClient) {
+          errBox.textContent = 'Supabase client failed to load. Deploy this page to Vercel and open /admin.';
+          errBox.hidden = false;
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = 'Verifying Super Admin…';
+        try {
+          const { data, error } = await sbClient.auth.signInWithPassword({ email, password });
+          if (error || !data?.user) {
+            errBox.textContent = error?.message || 'Invalid credentials.';
+            errBox.hidden = false;
+            return;
+          }
+          let profile = null;
+          try {
+            const pr = await sbClient.from('profiles').select('role, is_blocked').eq('id', data.user.id).maybeSingle();
+            profile = pr?.data || null;
+          } catch {}
+
+          const isAllowed = email === SUPER_ADMIN_EMAIL || profile?.role === 'admin';
+          if (!isAllowed) {
+            try { await sbClient.auth.signOut(); } catch {}
+            errBox.textContent = 'Access denied. Only the Super Admin account can enter this console.';
+            errBox.hidden = false;
+            return;
+          }
+          enterConsole(email);
+          toast('Super Admin Console unlocked.', 'ok');
+        } catch (err) {
+          errBox.textContent = err?.message || 'Network error while verifying with Supabase.';
+          errBox.hidden = false;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Unlock Admin Console →';
+        }
+      });
+
+      // Auto-restore active Super Admin session
+      (async () => {
+        if (!sbClient) return;
+        try {
+          const { data } = await sbClient.auth.getSession();
+          const email = (data?.session?.user?.email || '').toLowerCase();
+          if (email === SUPER_ADMIN_EMAIL) {
+            enterConsole(email);
+          } else if (data?.session?.user?.id) {
+            const pr = await sbClient.from('profiles').select('role').eq('id', data.session.user.id).maybeSingle();
+            if (pr?.data?.role === 'admin') enterConsole(email);
+          }
+        } catch {}
+      })();
+    })();
+  </script>
+</body>
+</html>
