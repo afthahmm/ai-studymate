@@ -1039,9 +1039,30 @@
     .avatar-frame-violet { box-shadow: 0 0 0 3px #c084fc, 0 0 18px rgba(192, 132, 252, 0.65) !important; }
 
     /* Unlockable Aurora Mood Themes */
-    html[data-mood="sunset"] { --orb-1: rgba(251, 146, 60, 0.34); --orb-2: rgba(244, 63, 94, 0.28); --orb-3: rgba(250, 204, 21, 0.24); }
-    html[data-mood="mint"] { --orb-1: rgba(16, 185, 129, 0.34); --orb-2: rgba(20, 184, 166, 0.28); --orb-3: rgba(56, 189, 248, 0.22); }
-    html[data-mood="royal"] { --orb-1: rgba(168, 85, 247, 0.36); --orb-2: rgba(99, 102, 241, 0.30); --orb-3: rgba(236, 72, 153, 0.24); }
+    html[data-theme="light"][data-mood="sunset"] {
+      --bg: #fff6ee; --orb-1: rgba(251, 146, 60, 0.42); --orb-2: rgba(244, 63, 94, 0.32); --orb-3: rgba(250, 204, 21, 0.28);
+      --accent-1: #ea580c; --accent-2: #e11d48; --accent-grad: linear-gradient(135deg, #f97316 0%, #f43f5e 100%);
+    }
+    html[data-theme="dark"][data-mood="sunset"] {
+      --bg: #140b09; --orb-1: rgba(251, 146, 60, 0.42); --orb-2: rgba(244, 63, 94, 0.34); --orb-3: rgba(250, 204, 21, 0.24);
+      --accent-1: #fb923c; --accent-2: #fb7185; --accent-grad: linear-gradient(135deg, #f97316 0%, #e11d48 100%);
+    }
+    html[data-theme="light"][data-mood="mint"] {
+      --bg: #ecfdf5; --orb-1: rgba(16, 185, 129, 0.38); --orb-2: rgba(20, 184, 166, 0.32); --orb-3: rgba(56, 189, 248, 0.28);
+      --accent-1: #059669; --accent-2: #0d9488; --accent-grad: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+    }
+    html[data-theme="dark"][data-mood="mint"] {
+      --bg: #051311; --orb-1: rgba(16, 185, 129, 0.38); --orb-2: rgba(20, 184, 166, 0.32); --orb-3: rgba(56, 189, 248, 0.24);
+      --accent-1: #34d399; --accent-2: #2dd4bf; --accent-grad: linear-gradient(135deg, #10b981 0%, #0ea5e9 100%);
+    }
+    html[data-theme="light"][data-mood="royal"] {
+      --bg: #f5f0ff; --orb-1: rgba(168, 85, 247, 0.38); --orb-2: rgba(99, 102, 241, 0.32); --orb-3: rgba(236, 72, 153, 0.28);
+      --accent-1: #7c3aed; --accent-2: #db2777; --accent-grad: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+    }
+    html[data-theme="dark"][data-mood="royal"] {
+      --bg: #0f081a; --orb-1: rgba(168, 85, 247, 0.42); --orb-2: rgba(99, 102, 241, 0.34); --orb-3: rgba(236, 72, 153, 0.28);
+      --accent-1: #c084fc; --accent-2: #f472b6; --accent-grad: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+    }
 
     /* Reward Cards */
     .reward-card {
@@ -1361,6 +1382,54 @@
       .feature-card.span-2 { grid-column: span 1; }
       .match-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
+
+    /* NotebookLM-style Flashcard Flowchart */
+    .nlm-flow { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 10px 4px; }
+    .nlm-root {
+      padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 14px;
+      background: var(--accent-grad); color: #fff; box-shadow: 0 10px 26px rgba(79,70,229,0.26);
+      text-align: center;
+    }
+    .nlm-stem { width: 2px; height: 18px; background: var(--border-strong); margin: -18px auto 0; }
+    .nlm-branches { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; width: 100%; }
+    .nlm-branch {
+      position: relative; border: 1px solid var(--border); border-radius: 16px;
+      background: var(--glass); padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .nlm-deck-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--glass-strong); border: 1px solid var(--border-strong); border-radius: 12px;
+      padding: 10px 14px; cursor: pointer; color: var(--text); font: 700 13.5px/1.2 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+    .nlm-deck-btn:hover { border-color: var(--accent-1); }
+    .nlm-children { display: flex; flex-direction: column; gap: 8px; padding-left: 14px; border-left: 2px solid var(--accent-2); margin-left: 10px; }
+    .nlm-node {
+      background: var(--glass-strong); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; text-align: left; cursor: pointer; color: var(--text);
+      font: 500 13px/1.4 'Inter', sans-serif; width: 100%; transition: border-color .15s ease;
+    }
+    .nlm-node:hover, .nlm-node.open { border-color: var(--accent-1); }
+    .nlm-answer {
+      margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border-strong);
+      color: var(--text-soft); font-size: 12.5px; line-height: 1.5;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    @media (max-width: 600px) {
+      .nlm-branches { grid-template-columns: 1fr; }
+    }
+
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    .faq-item { border: 1px solid var(--border); border-radius: 14px; background: var(--glass); padding: 14px 18px; }
+    .faq-item summary { cursor: pointer; font-weight: 700; font-size: 15px; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: '+'; font-size: 18px; color: var(--accent-1); font-weight: 600; }
+    .faq-item[open] summary::after { content: '−'; }
+    .faq-item p { margin: 10px 0 0; color: var(--muted); font-size: 14px; }
+    .board-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .xp-preview-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 720px) {
+      .board-grid, .xp-preview-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -1391,7 +1460,7 @@
 
         <div class="header-actions">
           <button class="btn-icon" id="themeToggleLanding" aria-label="Toggle light or dark glass theme" title="Toggle Theme"></button>
-          <button class="btn btn-primary header-desktop-cta" id="openAuthBtn">Sign in ↗</button>
+          <button class="btn btn-primary header-desktop-cta" id="openAuthBtn">Sign in</button>
           <button class="btn-icon hamburger" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
@@ -1404,32 +1473,27 @@
       <button class="btn btn-ghost" data-jump="#how-it-works">How it works</button>
       <button class="btn btn-ghost" data-jump="#about">About</button>
       <button class="btn btn-glass" id="drawerDemoBtn">Explore demo workspace</button>
-      <button class="btn btn-primary" id="drawerSignInBtn">Sign in ↗</button>
+      <button class="btn btn-primary" id="drawerSignInBtn">Sign in</button>
     </div>
 
     <main class="landing-main container">
       <!-- Hero -->
       <section class="hero-grid fade-in-up">
         <div>
-          <span class="pill pill-accent">✦ Built for SCERT Kerala &amp; CBSE</span>
+          <span class="pill pill-accent">SCERT Kerala &amp; CBSE</span>
           <h1 class="hero-title">Your learning journey.<br /><span class="shimmer-text">Made personal.</span></h1>
-          <p class="hero-sub">One calm frosted-glass workspace for AI explanations, smart revision notes, spaced-repetition flashcards, quizzes, focus sessions, and official model papers.</p>
-          <div class="hero-ctas">
-            <button class="btn btn-primary" id="heroSignInBtn">Sign in to StudyMate ↗</button>
-            <button class="btn btn-glass" id="heroDemoBtn">Explore demo workspace</button>
-            <button class="btn btn-ghost" data-jump="#features">See features ↓</button>
-          </div>
-          <div class="row small muted">
-            <span id="heroSelectedSyllabusPill" class="pill pill-ok">Active path: SCERT Kerala</span>
-            <span>Switch syllabus anytime inside.</span>
+          <p class="small muted" style="margin:12px 0 0;font-size:15px;">Study easily with notes, flashcards, and AI help.</p>
+          <div class="hero-ctas" style="margin-top:20px;">
+            <button class="btn btn-primary" id="heroSignInBtn">Grab Your Seat</button>
+            <button class="btn btn-glass" id="heroDemoBtn">Try demo</button>
+            <button class="btn btn-ghost" data-jump="#features">Features</button>
           </div>
         </div>
 
         <div class="glass hero-preview card-hover">
           <div class="preview-top">
             <div>
-              <div class="small muted" style="text-transform:uppercase;letter-spacing:0.06em;font-weight:700;">Workspace Preview</div>
-              <h3 style="font-size:20px;margin-top:2px;">Make today click.</h3>
+              <h3 style="font-size:20px;margin:0;">Make today click.</h3>
             </div>
             <span class="pill pill-accent" id="previewSyllabusBadge">SCERT Kerala</span>
           </div>
@@ -1437,29 +1501,29 @@
             <div class="preview-tile">
               <span class="pill pill-accent">01</span>
               <strong>AI Tutor</strong>
-              <span>Guided step-by-step help</span>
+              <span>Instant answers</span>
             </div>
             <div class="preview-tile">
               <span class="pill pill-ok">02</span>
-              <strong>Notes Maker</strong>
-              <span>Instant revision sheets</span>
+              <strong>Notes</strong>
+              <span>Quick summaries</span>
             </div>
             <div class="preview-tile">
               <span class="pill pill-warn">03</span>
-              <strong>Quiz Lab</strong>
-              <span>Timed exam practice</span>
+              <strong>Flowchart</strong>
+              <span>Visual cards</span>
             </div>
             <div class="preview-tile">
               <span class="pill">04</span>
-              <strong>Focus Studio</strong>
-              <span>Pomodoro + rain audio</span>
+              <strong>Focus</strong>
+              <span>Timer + audio</span>
             </div>
           </div>
-          <div class="small muted" style="margin-bottom:6px;">Daily focus goal — 35 / 45 min</div>
+          <div class="small muted" style="margin-bottom:6px;">Daily focus — 35 / 45 min</div>
           <div class="progress-track"><div class="progress-fill" style="width:78%"></div></div>
           <div class="preview-stats-row">
             <span class="pill pill-ok">🔥 5-day streak</span>
-            <span class="pill">🎯 86% quiz accuracy</span>
+            <span class="pill">🎯 86% accuracy</span>
           </div>
         </div>
       </section>
@@ -1468,23 +1532,21 @@
       <section class="section">
         <div class="glass syllabus-card">
           <div>
-            <span class="pill">Your Curriculum</span>
-            <h2 style="font-size:clamp(1.5rem,2.6vw,2rem);margin:10px 0 8px;">Choose your learning path</h2>
-            <p class="muted" style="margin:0;">AI StudyMate is focused strictly on two boards so your model papers, quiz styles, and AI prompts stay relevant.</p>
+            <h2 style="font-size:clamp(1.5rem,2.6vw,2rem);margin:0;">Choose your board</h2>
           </div>
           <div class="syllabus-grid">
             <button class="syllabus-btn active" data-select-syllabus="SCERT Kerala">
               <span class="syllabus-badge" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">K</span>
               <div>
                 <strong style="display:block;font-size:15px;">SCERT Kerala</strong>
-                <span class="small muted">Classes 1–12 · SSLC · Plus Two</span>
+                <span class="small muted">Classes 5–10</span>
               </div>
             </button>
             <button class="syllabus-btn" data-select-syllabus="CBSE">
               <span class="syllabus-badge" style="background:linear-gradient(135deg,#0ea5e9,#38bdf8)">C</span>
               <div>
                 <strong style="display:block;font-size:15px;">CBSE</strong>
-                <span class="small muted">Classes 1–12 · Board Prep</span>
+                <span class="small muted">Classes 5–10</span>
               </div>
             </button>
           </div>
@@ -1494,40 +1556,67 @@
       <!-- Features Bento Grid -->
       <section class="section" id="features">
         <div class="section-head">
-          <span class="pill pill-accent">Complete Study Toolkit</span>
-          <h2>Everything you need to move forward.</h2>
-          <p>No cluttered menus or overlapping bars—every tool sits inside one responsive, glassmorphic workspace.</p>
+          <h2>Study tools</h2>
         </div>
         <div class="bento-grid">
           <div class="glass feature-card card-hover span-2">
             <div class="icon-box" style="background:rgba(99,102,241,0.2);color:#818cf8" data-icon="sparkles"></div>
-            <h3>AI Tutor (Two-Pane Chat)</h3>
-            <p>Pick your subject, class, and learning mode (Explain Simply, Exam Coach, Step-by-Step, Quiz Me). Save any answer straight into Notes or Flashcards in one click.</p>
+            <h3>AI Tutor</h3>
+            <p>Ask doubts or upload photos.</p>
           </div>
           <div class="glass feature-card card-hover">
             <div class="icon-box" style="background:rgba(52,211,153,0.18);color:#34d399" data-icon="file"></div>
             <h3>Notes Maker</h3>
-            <p>Paste any lesson text and turn it into clean revision notes with Markdown preview and search.</p>
+            <p>Clean notes and diagrams.</p>
           </div>
           <div class="glass feature-card card-hover">
             <div class="icon-box" style="background:rgba(251,191,36,0.18);color:#fbbf24" data-icon="zap"></div>
             <h3>Quiz Lab</h3>
-            <p>Timed or untimed practice quizzes with instant explanations, score rings, and missed-question retry.</p>
+            <p>Fast practice and scores.</p>
           </div>
           <div class="glass feature-card card-hover">
             <div class="icon-box" style="background:rgba(192,132,252,0.18);color:#c084fc" data-icon="layers"></div>
-            <h3>3D Flashcards</h3>
-            <p>Flip-card spaced repetition (Again / Hard / Good / Easy) plus a fast Match-the-Pair mini-game.</p>
+            <h3>Flashcards</h3>
+            <p>Flip cards, Flowchart, Match.</p>
           </div>
           <div class="glass feature-card card-hover">
             <div class="icon-box" style="background:rgba(56,189,248,0.18);color:#38bdf8" data-icon="clock"></div>
             <h3>Focus Studio</h3>
-            <p>Pomodoro &amp; Deep Work SVG ring timer with built-in rain, brown noise, and soft focus hum audio.</p>
+            <p>Timer with calm audio.</p>
           </div>
           <div class="glass feature-card card-hover span-2">
             <div class="icon-box" style="background:rgba(56,189,248,0.18);color:#38bdf8" data-icon="book"></div>
-            <h3>Model Question Papers (SCERT Kerala &amp; CBSE)</h3>
-            <p>Direct official links for SCERT Kerala model papers, question pool &amp; textbooks plus CBSE sample papers—complete with bookmarks and self-score tracking.</p>
+            <h3>Model Papers &amp; PYQ</h3>
+            <p>Official SCERT Kerala &amp; CBSE links.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Extended Section: Board Coverage -->
+      <section class="section" id="boards">
+        <div class="section-head">
+          <h2>Built for two boards</h2>
+        </div>
+        <div class="board-grid">
+          <div class="glass card-pad card-hover stack" style="gap:10px;">
+            <span class="pill pill-accent" style="width:fit-content;">SCERT Kerala</span>
+            <h3>Kerala State Prep</h3>
+            <div class="row" style="flex-wrap:wrap;gap:6px;">
+              <span class="pill">SSLC</span>
+              <span class="pill">Classes 5–10</span>
+              <span class="pill">Question Pool</span>
+              <span class="pill">Model Papers</span>
+            </div>
+          </div>
+          <div class="glass card-pad card-hover stack" style="gap:10px;">
+            <span class="pill pill-ok" style="width:fit-content;">CBSE</span>
+            <h3>CBSE Board Prep</h3>
+            <div class="row" style="flex-wrap:wrap;gap:6px;">
+              <span class="pill">Sample Papers</span>
+              <span class="pill">Marking Scheme</span>
+              <span class="pill">PYQs</span>
+              <span class="pill">Formula Sheet</span>
+            </div>
           </div>
         </div>
       </section>
@@ -1535,30 +1624,71 @@
       <!-- How it works -->
       <section class="section" id="how-it-works">
         <div class="section-head">
-          <span class="pill">How It Works</span>
-          <h2>Four calm steps. Real progress.</h2>
+          <h2>How it works</h2>
         </div>
         <div class="steps-grid">
           <div class="glass step-card card-hover">
-            <div class="step-num">STEP 01</div>
-            <h3>Understand</h3>
-            <p>Break hard concepts into simple explanations tailored to your syllabus and level.</p>
+            <div class="step-num">01</div>
+            <h3>Ask</h3>
+            <p>Type or snap a question.</p>
           </div>
           <div class="glass step-card card-hover">
-            <div class="step-num">STEP 02</div>
+            <div class="step-num">02</div>
             <h3>Organise</h3>
-            <p>Turn lessons into structured revision notes and schedule them in your weekly planner.</p>
+            <p>Save clean notes.</p>
           </div>
           <div class="glass step-card card-hover">
-            <div class="step-num">STEP 03</div>
-            <h3>Practise</h3>
-            <p>Test yourself with timed quizzes, 3D flashcards, and the match-the-pair game.</p>
+            <div class="step-num">03</div>
+            <h3>Visualize</h3>
+            <p>View flashcard flowcharts.</p>
           </div>
           <div class="glass step-card card-hover">
-            <div class="step-num">STEP 04</div>
-            <h3>Reflect</h3>
-            <p>Track streaks, quiz accuracy, focus minutes, and consistency on your dashboard.</p>
+            <div class="step-num">04</div>
+            <h3>Track</h3>
+            <p>Earn XP daily.</p>
           </div>
+        </div>
+      </section>
+
+      <!-- Extended Section: XP & Rewards Preview -->
+      <section class="section" id="rewards-preview">
+        <div class="section-head">
+          <h2>XP &amp; Rewards</h2>
+        </div>
+        <div class="xp-preview-grid">
+          <div class="glass card-pad card-hover stack" style="gap:6px;">
+            <strong style="font-size:20px;">⚡ Earn XP</strong>
+            <span class="small muted">Complete tasks and quizzes.</span>
+          </div>
+          <div class="glass card-pad card-hover stack" style="gap:6px;">
+            <strong style="font-size:20px;">🎨 Unlock Themes</strong>
+            <span class="small muted">Custom glass moods &amp; frames.</span>
+          </div>
+          <div class="glass card-pad card-hover stack" style="gap:6px;">
+            <strong style="font-size:20px;">🛡️ Streak Shields</strong>
+            <span class="small muted">Protect your study streak.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Extended Section: Quick FAQ -->
+      <section class="section" id="faq">
+        <div class="section-head">
+          <h2>FAQ</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Which syllabi are supported?</summary>
+            <p>SCERT Kerala and CBSE only.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is my data saved?</summary>
+            <p>Yes, automatically when signed in.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does it work on mobile?</summary>
+            <p>Yes, built for phones and desktop.</p>
+          </details>
         </div>
       </section>
 
@@ -1566,15 +1696,13 @@
       <section class="section" id="about">
         <div class="glass about-card">
           <div>
-            <span class="pill pill-accent">About AI StudyMate</span>
-            <h2 style="font-size:clamp(1.6rem,2.8vw,2.2rem);margin:12px 0 10px;">Designed to feel calm, never overwhelming.</h2>
-            <p class="muted" style="margin:0 0 18px;">Students already juggle textbooks, exams, and notes. AI StudyMate puts everything behind one responsive frosted-glass interface—built specifically for SCERT Kerala and CBSE learners.</p>
-            <button class="btn btn-primary" id="aboutDemoBtn">Open demo workspace →</button>
+            <h2 style="font-size:clamp(1.6rem,2.8vw,2.2rem);margin:0 0 18px;">Simple. Calm. Ready to study.</h2>
+            <button class="btn btn-primary" id="aboutDemoBtn">Open demo</button>
           </div>
           <div class="about-metrics">
-            <div class="metric-box"><strong>2</strong><span>Boards Focused</span></div>
-            <div class="metric-box"><strong>8</strong><span>Study Tools</span></div>
-            <div class="metric-box"><strong>100%</strong><span>Responsive</span></div>
+            <div class="metric-box"><strong>2</strong><span>Boards</span></div>
+            <div class="metric-box"><strong>10</strong><span>Tools</span></div>
+            <div class="metric-box"><strong>100%</strong><span>Mobile Ready</span></div>
           </div>
         </div>
       </section>
@@ -1584,12 +1712,12 @@
       <div class="container footer-inner">
         <div class="row">
           <strong style="color:var(--text);font-family:var(--font-head);">AI StudyMate</strong>
-          <span>· Learn smarter. Make progress every day.</span>
+          <span>· Learn simply.</span>
         </div>
         <div class="row">
           <button class="btn btn-ghost btn-sm" data-jump="#features">Features</button>
           <button class="btn btn-ghost btn-sm" data-jump="#about">About</button>
-          <button class="btn btn-ghost btn-sm" data-scroll-top>Back to top ↑</button>
+          <button class="btn btn-ghost btn-sm" data-scroll-top>Back to top</button>
         </div>
       </div>
     </footer>
@@ -1615,7 +1743,7 @@
             <div id="sidebarMeta" class="small muted" style="font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Class 10 · SCERT Kerala</div>
           </div>
         </div>
-        <button class="btn btn-glass btn-sm" id="backHomeBtn" style="width:100%;">← Exit to home</button>
+        <button class="btn btn-glass btn-sm" id="backHomeBtn" style="width:100%;">Exit to home</button>
       </div>
     </aside>
 
@@ -1657,8 +1785,8 @@
           <div class="field">
             <label for="authClass">Class</label>
             <select class="select" id="authClass">
+              <option>Class 5</option><option>Class 6</option><option>Class 7</option>
               <option>Class 8</option><option>Class 9</option><option selected>Class 10</option>
-              <option>Class 11</option><option>Class 12</option>
             </select>
           </div>
           <div class="field">
@@ -1678,11 +1806,11 @@
           <input class="input" id="authPassword" type="password" placeholder="At least 6 characters" minlength="6" required />
         </div>
         <div id="authError" class="small" style="color:var(--err);" hidden></div>
-        <button class="btn btn-primary" type="submit" id="authSubmitBtn" style="width:100%;">Sign in →</button>
+        <button class="btn btn-primary" type="submit" id="authSubmitBtn" style="width:100%;">Sign in</button>
       </form>
 
       <div style="margin:14px 0;text-align:center;" class="small muted">— or try without an account —</div>
-      <button class="btn btn-glass" id="modalDemoBtn" style="width:100%;">Continue in Demo Workspace →</button>
+      <button class="btn btn-glass" id="modalDemoBtn" style="width:100%;">Continue in Demo Workspace</button>
     </div>
   </div>
 
@@ -1839,9 +1967,9 @@
         lastQuizTopic: "Ohm's Law",
         hasActivity: true,
         notifications: [
-          { id: 'ntf-1', color: 'var(--warn)', text: 'You have <strong>2 incomplete tasks</strong> today.', label: 'Tasks →', go: 'planner:todo' },
-          { id: 'ntf-2', color: 'var(--accent-2)', text: '<strong>10 min left</strong> to hit your daily focus goal.', label: 'Focus →', go: 'planner:focus' },
-          { id: 'ntf-3', color: 'var(--err)', text: "You missed <strong>1 question</strong> in Ohm's Law. Review it!", label: 'Review →', go: 'quiz' },
+          { id: 'ntf-1', color: 'var(--warn)', text: 'You have <strong>2 incomplete tasks</strong> today.', label: 'Tasks', go: 'planner:todo' },
+          { id: 'ntf-2', color: 'var(--accent-2)', text: '<strong>10 min left</strong> to hit your daily focus goal.', label: 'Focus', go: 'planner:focus' },
+          { id: 'ntf-3', color: 'var(--err)', text: "You missed <strong>1 question</strong> in Ohm's Law. Review it!", label: 'Review', go: 'quiz' },
         ],
         orbPos: null,
         revisedQuestions: [],
@@ -2044,6 +2172,7 @@
       const applyTheme = () => {
         document.documentElement.setAttribute('data-theme', state.theme);
         applyMood();
+        applyMood();
         $('#metaThemeColor').setAttribute('content', state.theme === 'dark' ? '#070b14' : '#eef3fa');
         const icon = state.theme === 'dark' ? ICONS.sun : ICONS.moon;
         $('#themeToggleLanding').innerHTML = icon;
@@ -2065,7 +2194,7 @@
         $$('[data-select-syllabus]').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.selectSyllabus === state.user.syllabus);
         });
-        $('#heroSelectedSyllabusPill').textContent = `Active path: ${state.user.syllabus}`;
+        if ($('#heroSelectedSyllabusPill')) $('#heroSelectedSyllabusPill').textContent = `Active path: ${state.user.syllabus}`;
         $('#previewSyllabusBadge').textContent = state.user.syllabus;
         $('#wsSyllabusBadge').textContent = `${state.user.classLevel} · ${state.user.syllabus}`;
         $('#sidebarMeta').textContent = `${state.user.classLevel} · ${state.user.syllabus}`;
@@ -2118,7 +2247,7 @@
         $('#signupNameField').hidden = !isSignUp;
         $('#signupMetaFields').hidden = !isSignUp;
         $('#authModalTitle').textContent = isSignUp ? 'Create account' : 'Welcome back';
-        $('#authSubmitBtn').textContent = isSignUp ? 'Create account →' : 'Sign in →';
+        $('#authSubmitBtn').textContent = isSignUp ? 'Create account' : 'Sign in';
         $('#authError').hidden = true;
       };
       const openAuth = (mode = 'signin') => { closeDrawer(); setAuthMode(mode); if ($('#authSyllabus')) $('#authSyllabus').value = state.user.syllabus; $('#authModal').hidden = false; $('#authEmail').focus(); };
@@ -2460,8 +2589,8 @@
       let coachDismissed = false;
       const demoBannerHtml = () => state.isDemo ? `
         <div class="demo-banner" role="note">
-          <div><strong>⚠ Demo Mode:</strong> This is only a demo — you can't save changes permanently or use it for consistent daily tracking.</div>
-          <button class="btn btn-primary btn-sm" id="bannerSignInBtn">Sign in to save →</button>
+          <div><strong>⚠ Demo Mode:</strong> Demo mode — sign in to save your progress.</div>
+          <button class="btn btn-primary btn-sm" id="bannerSignInBtn">Sign in to save</button>
         </div>` : '';
 
       const wireDemoBanner = (root) => {
@@ -2531,7 +2660,7 @@
               <span style="width:7px;height:7px;border-radius:50%;background:${a.color};margin-top:6px;flex-shrink:0;"></span>
               <span>${a.text}</span>
             </div>
-            ${a.go ? `<button class="btn btn-glass btn-sm" style="padding:4px 10px;min-height:28px;font-size:11.5px;" data-coach-go="${a.go}">${escapeHtml(a.label || 'Open →')}</button>` : ''}
+            ${a.go ? `<button class="btn btn-glass btn-sm" style="padding:4px 10px;min-height:28px;font-size:11.5px;" data-coach-go="${a.go}">${escapeHtml(a.label || 'Open')}</button>` : ''}
           </div>
         `).join('');
         $$('[data-coach-go]', list).forEach(b => b.addEventListener('click', () => {
@@ -2542,7 +2671,7 @@
         }));
       };
 
-      const pushNotification = ({ color = 'var(--accent-2)', text, label = 'Open →', go = null, autoOpen = true }) => {
+      const pushNotification = ({ color = 'var(--accent-2)', text, label = 'Open', go = null, autoOpen = true }) => {
         state.hasActivity = true;
         if (!Array.isArray(state.notifications)) state.notifications = [];
         state.notifications.unshift({ id: 'ntf-' + Date.now() + Math.floor(Math.random() * 99), color, text, label, go });
@@ -2688,7 +2817,7 @@
                 <h2 style="font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:6px;">${greeting}, ${escapeHtml(state.user.name)}.</h2>
                 <p class="muted" style="margin:0;">Small steady focus blocks add up faster than late-night cramming.</p>
                 <div class="row" style="margin-top:16px;">
-                  <button class="btn btn-primary" data-go="planner:focus">Start Focus Session →</button>
+                  <button class="btn btn-primary" data-go="planner:focus">Start Focus Session</button>
                   <button class="btn btn-glass" data-go="tutor">Ask AI Tutor</button>
                 </div>
               </div>
@@ -2719,7 +2848,7 @@
 
             <div class="grid-2">
               <div class="glass card-pad stack">
-                <div class="row-between"><h3>Today's Plan</h3><button class="btn btn-ghost btn-sm" data-go="planner">Manage →</button></div>
+                <div class="row-between"><h3>Today's Plan</h3><button class="btn btn-ghost btn-sm" data-go="planner">Manage</button></div>
                 ${state.tasks.slice(0, 4).map(t => `
                   <div class="task-item ${t.done ? 'done' : ''}">
                     <div class="row" style="flex-wrap:nowrap;min-width:0;">
@@ -2753,7 +2882,7 @@
                   <h3>Daily Missions &amp; XP</h3>
                   <span class="small muted">Complete mini-missions to boost your exam readiness</span>
                 </div>
-                <button class="btn btn-primary btn-sm" data-go="rewards">⚡ ${state.xp} XP · Open Store →</button>
+                <button class="btn btn-primary btn-sm" data-go="rewards">⚡ ${state.xp} XP · Open Store</button>
               </div>
               <div class="grid-3">
                 ${[
@@ -2763,7 +2892,7 @@
                 ].map(m => {
                   const claimed = (state.claimedMissions || []).includes(m.id);
                   const cls = claimed ? 'done' : m.done ? 'claimable' : '';
-                  const badge = claimed ? `✓ +${m.xp} XP` : m.done ? `Claim +${m.xp} XP` : `+${m.xp} XP →`;
+                  const badge = claimed ? `✓ +${m.xp} XP` : m.done ? `Claim +${m.xp} XP` : `+${m.xp} XP`;
                   return `<button class="task-item mission-btn ${cls}" data-mission="${m.id}" data-mxp="${m.xp}" data-mdone="${m.done ? '1' : '0'}" data-mgo="${m.go}">
                     <span style="font-weight:600;">${claimed ? '🏅' : m.done ? '✅' : '⬜'} ${m.label}</span>
                     <span class="pill ${claimed ? 'pill-ok' : m.done ? 'pill-warn' : ''} small">${badge}</span>
@@ -2773,7 +2902,7 @@
             </div>
 
             <div class="glass card-pad">
-              <div class="row-between" style="margin-bottom:14px;"><h3>Subject Progress</h3><button class="btn btn-ghost btn-sm" data-go="planner:goals">Edit goals →</button></div>
+              <div class="row-between" style="margin-bottom:14px;"><h3>Subject Progress</h3><button class="btn btn-ghost btn-sm" data-go="planner:goals">Edit goals</button></div>
               <div class="grid-2">
                 ${state.subjectGoals.map(g => {
                   const p = Math.min(100, Math.round((g.done / Math.max(1, g.target)) * 100));
@@ -2818,7 +2947,7 @@
           state.claimedMissions.push(id);
           state.xp += xp;
           state.xpLog.unshift({ text: `Claimed daily mission (+${xp} XP)`, delta: `+${xp} XP` });
-          pushNotification({ color: 'var(--ok)', text: `🎉 Mission complete! <strong>+${xp} XP</strong> added to your account.`, label: 'Store →', go: 'rewards', autoOpen: true });
+          pushNotification({ color: 'var(--ok)', text: `🎉 Mission complete! <strong>+${xp} XP</strong> added to your account.`, label: 'Store', go: 'rewards', autoOpen: true });
           save();
           toast(`+${xp} XP claimed!`, 'ok');
           renderDashboard(el);
@@ -2866,26 +2995,27 @@
               <div class="field"><label for="tSubject">Subject</label><select class="select" id="tSubject"><option>Physics</option><option>Biology</option><option>Chemistry</option><option>Maths</option><option>English</option></select></div>
               <div class="field"><label for="tLevel">Level</label><select class="select" id="tLevel"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></div>
               <div class="field">
-                <label>Learning Mode</label>
+                <label>Mode</label>
                 <div class="row">${modes.map(m => `<button class="tab-btn ${tutorMode === m ? 'active' : ''}" style="border:1px solid var(--border);" data-mode="${m}">${m}</button>`).join('')}</div>
               </div>
               <div class="field">
-                <label>📸 Photo-to-Doubt Solver</label>
-                <label class="photo-drop" for="doubtPhotoInput">
-                  <div style="font-weight:600;font-size:13px;">Upload textbook / handwritten photo</div>
-                  <div class="small muted">JPG, PNG · Step-by-step ${escapeHtml(state.user.syllabus)} solve</div>
-                </label>
+                <label>Quick Actions</label>
+                <div class="row" style="flex-wrap:wrap;gap:8px;">
+                  <label class="btn btn-glass btn-sm" for="doubtPhotoInput" style="cursor:pointer;">Upload</label>
+                  <button class="btn btn-glass btn-sm" id="quickMakeCardBtn" type="button">Create Flashcard</button>
+                  <button class="btn btn-primary btn-sm" id="quickMakeFlowBtn" type="button">Create Flowchart</button>
+                </div>
                 <input type="file" id="doubtPhotoInput" accept="image/*" hidden />
                 <div id="doubtPhotoBox" hidden></div>
-                <button class="btn btn-primary btn-sm" id="solvePhotoBtn" hidden style="width:100%;margin-top:6px;">Solve Photo Step-by-Step →</button>
+                <button class="btn btn-primary btn-sm" id="solvePhotoBtn" hidden style="width:100%;margin-top:6px;">Solve Photo</button>
               </div>
               <div class="field">
-                <label>Quick Prompts (${escapeHtml(state.user.syllabus)})</label>
+                <label>Try asking</label>
                 <div class="stack" style="gap:6px;">
                   ${starters.map(s => `<button class="btn btn-glass btn-sm" style="justify-content:flex-start;white-space:normal;text-align:left;" data-starter="${escapeHtml(s)}">✦ ${escapeHtml(s)}</button>`).join('')}
                 </div>
               </div>
-              <button class="btn btn-ghost btn-sm" id="clearChatBtn">Clear conversation</button>
+              <button class="btn btn-ghost btn-sm" id="clearChatBtn">Clear chat</button>
             </div>
 
             <div class="glass chat-box">
@@ -2897,7 +3027,7 @@
               </div>
               <form class="chat-input-row" id="tutorForm">
                 <input class="input" id="tutorInput" placeholder="Ask anything about your lesson..." />
-                <button class="btn btn-primary" type="submit">Send →</button>
+                <button class="btn btn-primary" type="submit">Send</button>
               </form>
             </div>
           </div>
@@ -2907,6 +3037,33 @@
 
         $$('[data-mode]', el).forEach(b => b.addEventListener('click', () => { tutorMode = b.dataset.mode; renderTutor(el); }));
         $$('[data-starter]', el).forEach(b => b.addEventListener('click', () => { $('#tutorInput').value = b.dataset.starter; $('#tutorInput').focus(); }));
+        const getLatestTutorPair = () => {
+          const lastAi = [...state.tutorMessages].reverse().find(m => m.role === 'ai' && (m.raw || m.title));
+          const typed = ($('#tutorInput')?.value || '').trim();
+          const deck = ($('#tutorSubject')?.value || 'General').trim();
+          const front = typed || lastAi?.title || `${state.user.syllabus} Key Concept`;
+          const back = (lastAi?.raw || 'Review this topic in your notes.').replace(/[#*_`]/g, '').trim().slice(0, 220);
+          return { deck, front, back };
+        };
+        $('#quickMakeCardBtn').addEventListener('click', () => {
+          const { deck, front, back } = getLatestTutorPair();
+          state.flashcards.unshift({ id: 'c' + Date.now(), deck, front, back, ease: 1, nextLabel: 'Due today' });
+          save();
+          pushNotification({ color: '#c084fc', text: `Flashcard created in <strong>${escapeHtml(deck)}</strong>.`, label: 'Cards', go: 'flashcards', autoOpen: true });
+          toast('Flashcard created!', 'ok');
+        });
+        $('#quickMakeFlowBtn').addEventListener('click', () => {
+          const { deck, front, back } = getLatestTutorPair();
+          if (!state.flashcards.some(c => c.front === front)) {
+            state.flashcards.unshift({ id: 'c' + Date.now(), deck, front, back, ease: 1, nextLabel: 'Due today' });
+            save();
+          }
+          fcTab = 'flowchart';
+          fcFlowFilter = 'All';
+          fcFlowExpandedDecks = null;
+          navigate('flashcards');
+          toast('Flowchart ready!', 'ok');
+        });
         let attachedPhotoName = '';
         let attachedPhotoUrl = '';
         $('#doubtPhotoInput').addEventListener('change', (e) => {
@@ -2953,7 +3110,7 @@
               <p class="small muted" style="margin:6px 0 0;">Preview mode: Connect a live Vision AI key (e.g. Gemini Vision) when deployed for automatic handwriting OCR.</p>`,
             raw,
           });
-          pushNotification({ color: 'var(--accent-2)', text: `Solved photo doubt in <strong>${escapeHtml(subj)}</strong>!`, label: 'Tutor →', go: 'tutor', autoOpen: false });
+          pushNotification({ color: 'var(--accent-2)', text: `Solved photo doubt in <strong>${escapeHtml(subj)}</strong>!`, label: 'Tutor', go: 'tutor', autoOpen: false });
           save(); renderTutor(el);
         });
         $('#clearChatBtn').addEventListener('click', () => {
@@ -3051,14 +3208,15 @@
         if (kind === 'table') {
           return `<div class="glass-sm" style="padding:16px;min-height:220px;overflow-x:auto;">${bar}<table class="cmp-table"><thead><tr><th>#</th><th>Key Point</th><th>Quick Revision Tip</th></tr></thead><tbody>${nodes.map((n, i) => `<tr><td><strong>${i + 1}</strong></td><td>${escapeHtml(n)}</td><td class="muted">Recall &amp; explain aloud</td></tr>`).join('')}</tbody></table></div>`;
         }
-        return `<div class="glass-sm" style="padding:16px;min-height:220px;">${bar}<div class="diagram-flow">${nodes.map((n, i) => `<div class="flow-node"><span style="color:var(--accent-2);font-weight:700;margin-right:6px;">${i + 1}.</span>${escapeHtml(n)}</div>${i < nodes.length - 1 ? '<div class="flow-arrow">↓</div>' : ''}`).join('')}</div></div>`;
+        return `<div class="glass-sm" style="padding:16px;min-height:220px;">${bar}<div class="diagram-flow">${nodes.map((n, i) => `<div class="flow-node"><span style="color:var(--accent-2);font-weight:700;margin-right:6px;">${i + 1}.</span>${escapeHtml(n)}</div>${i < nodes.length - 1 ? '<div class="flow-arrow"></div>' : ''}`).join('')}</div></div>`;
       };
 
       const renderNotes = (el) => {
         if (!selectedNoteId && state.notes.length) selectedNoteId = state.notes[0].id;
-        const filtered = state.notes
-          .filter(n => (n.title + ' ' + n.subject + ' ' + n.body).toLowerCase().includes(notesSearch.toLowerCase()))
-          .sort((a, b) => Number(b.pinned) - Number(a.pinned));
+        const getFilteredNotes = () => state.notes
+          .filter(n => ((n.title || '') + ' ' + (n.subject || '') + ' ' + (n.body || '')).toLowerCase().includes((notesSearch || '').toLowerCase()))
+          .sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned));
+        const filtered = getFilteredNotes();
         const active = state.notes.find(n => n.id === selectedNoteId) || filtered[0] || null;
         if (active) selectedNoteId = active.id;
 
@@ -3067,7 +3225,7 @@
             <div class="glass card-pad stack">
               <div class="row-between"><h3>Saved Notes</h3><button class="btn btn-primary btn-sm" id="newNoteBtn">+ New</button></div>
               <input class="input" id="noteSearch" placeholder="Search notes..." value="${escapeHtml(notesSearch)}" />
-              <div class="stack" style="gap:8px;max-height:420px;overflow-y:auto;">
+              <div class="stack" id="notesListContainer" style="gap:8px;max-height:420px;overflow-y:auto;">
                 ${filtered.map(n => `
                   <button class="task-item" style="width:100%;text-align:left;cursor:pointer;${active?.id === n.id ? 'border-color:var(--accent-2);' : ''}" data-open-note="${n.id}">
                     <div style="min-width:0;">
@@ -3103,7 +3261,7 @@
                 }
                 <div class="row-between">
                   <div class="row">
-                    <button class="btn btn-primary btn-sm" id="formatNoteBtn">Create Revision Notes →</button>
+                    <button class="btn btn-primary btn-sm" id="formatNoteBtn">Create Revision Notes</button>
                     <button class="btn btn-glass btn-sm" id="saveNoteBtn">Save Changes</button>
                   </div>
                   <div class="row">
@@ -3116,11 +3274,29 @@
           </div>
         `;
 
-        $('#noteSearch').addEventListener('input', (e) => { notesSearch = e.target.value; renderNotes(el); $('#noteSearch').focus(); });
+        const buildNoteListHtml = (list) => list.map(n => `
+                  <button class="task-item" style="width:100%;text-align:left;cursor:pointer;${active?.id === n.id ? 'border-color:var(--accent-2);' : ''}" data-open-note="${n.id}">
+                    <div style="min-width:0;">
+                      <div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${n.pinned ? '📌 ' : ''}${escapeHtml(n.title || 'Untitled')}</div>
+                      <div class="small muted">${escapeHtml(n.subject || 'General')} · ${escapeHtml(n.updated || 'Just now')}</div>
+                    </div>
+                  </button>
+                `).join('') || '<div class="small muted">No matching notes.</div>';
+        const wireNoteOpeners = () => {
+          wireNoteOpeners();
+        };
+        $('#noteSearch').addEventListener('input', (e) => {
+          notesSearch = e.target.value;
+          const listEl = $('#notesListContainer', el);
+          if (listEl) {
+            listEl.innerHTML = buildNoteListHtml(getFilteredNotes());
+            wireNoteOpeners();
+          }
+        });
         $('#newNoteBtn').addEventListener('click', () => {
           const n = { id: 'n' + Date.now(), title: 'Untitled Lesson Note', subject: 'Physics', pinned: false, updated: 'Just now', body: '' };
           state.notes.unshift(n); selectedNoteId = n.id; notePreviewMode = false;
-          pushNotification({ color: 'var(--ok)', text: `Created a new note. Turn it into revision notes anytime.`, label: 'Notes →', go: 'notes', autoOpen: true });
+          pushNotification({ color: 'var(--ok)', text: `Created a new note. Turn it into revision notes anytime.`, label: 'Notes', go: 'notes', autoOpen: true });
           renderNotes(el);
         });
         $$('[data-open-note]', el).forEach(b => b.addEventListener('click', () => { selectedNoteId = b.dataset.openNote; renderNotes(el); }));
@@ -3182,7 +3358,7 @@
                   <div class="field"><label for="qCount">Questions</label><select class="select" id="qCount"><option value="3">3</option><option value="5" selected>5</option></select></div>
                 </div>
                 <div class="pill pill-accent" style="width:fit-content;">Syllabus style: ${escapeHtml(state.user.syllabus)}</div>
-                <button class="btn btn-primary" id="startQuizBtn">Build my quiz →</button>
+                <button class="btn btn-primary" id="startQuizBtn">Build my quiz</button>
               </div>
 
               <div class="glass card-pad stack">
@@ -3253,7 +3429,7 @@
               <div class="glass-sm" style="padding:14px;border-color:${quizSession.picked === cur.ans ? 'var(--ok)' : 'var(--err)'};">
                 <strong>${quizSession.picked === cur.ans ? 'Correct!' : 'Not quite.'}</strong> ${escapeHtml(cur.exp)}
               </div>
-              <button class="btn btn-primary" id="nextQBtn" style="align-self:flex-end;">${quizSession.idx + 1 < quizSession.qs.length ? 'Next Question →' : 'See Results →'}</button>
+              <button class="btn btn-primary" id="nextQBtn" style="align-self:flex-end;">${quizSession.idx + 1 < quizSession.qs.length ? 'Next Question' : 'See Results'}</button>
             ` : ''}
           </div>
         `;
@@ -3276,9 +3452,9 @@
             coachDismissed = false;
             state.quizHistory.unshift({ topic: quizSession.topic, score: pct, total: quizSession.qs.length, date: 'Just now' });
             if (quizSession.missed.length > 0) {
-              pushNotification({ color: 'var(--err)', text: `You missed <strong>${quizSession.missed.length} question${quizSession.missed.length > 1 ? 's' : ''}</strong> on ${escapeHtml(quizSession.topic)}. Review them!`, label: 'Quiz →', go: 'quiz', autoOpen: true });
+              pushNotification({ color: 'var(--err)', text: `You missed <strong>${quizSession.missed.length} question${quizSession.missed.length > 1 ? 's' : ''}</strong> on ${escapeHtml(quizSession.topic)}. Review them!`, label: 'Quiz', go: 'quiz', autoOpen: true });
             } else {
-              pushNotification({ color: 'var(--ok)', text: `Perfect <strong>100%</strong> score on ${escapeHtml(quizSession.topic)}!`, label: 'Quiz →', go: 'quiz', autoOpen: true });
+              pushNotification({ color: 'var(--ok)', text: `Perfect <strong>100%</strong> score on ${escapeHtml(quizSession.topic)}!`, label: 'Quiz', go: 'quiz', autoOpen: true });
             }
           }
           renderQuiz(el);
@@ -3302,15 +3478,22 @@
         matchState = { tiles, sel: null, moves: 0, matched: 0 };
       };
 
+      let fcFlowFilter = 'All';
+      let fcFlowExpandedDecks = null;
+      let fcFlowOpenCard = null;
+      let fcFlowDraftTopic = '';
+      let fcFlowDraftRows = [{ front: '', back: '' }, { front: '', back: '' }];
+
       const renderFlashcards = (el) => {
         const card = state.flashcards[fcIdx % Math.max(1, state.flashcards.length)];
         el.innerHTML = `
           <div class="stack" style="gap:18px;">
             <div class="row-between">
               <div class="tabs">
-                <button class="tab-btn ${fcTab === 'study' ? 'active' : ''}" data-fctab="study">3D Study</button>
-                <button class="tab-btn ${fcTab === 'add' ? 'active' : ''}" data-fctab="add">Manage Deck (${state.flashcards.length})</button>
-                <button class="tab-btn ${fcTab === 'match' ? 'active' : ''}" data-fctab="match">Match Game</button>
+                <button class="tab-btn ${fcTab === 'study' ? 'active' : ''}" data-fctab="study">Study</button>
+                <button class="tab-btn ${fcTab === 'flowchart' ? 'active' : ''}" data-fctab="flowchart">Flowchart</button>
+                <button class="tab-btn ${fcTab === 'add' ? 'active' : ''}" data-fctab="add">Deck (${state.flashcards.length})</button>
+                <button class="tab-btn ${fcTab === 'match' ? 'active' : ''}" data-fctab="match">Match</button>
               </div>
               <span class="pill pill-accent">${escapeHtml(state.user.syllabus)} Deck</span>
             </div>
@@ -3383,12 +3566,172 @@
           $('#addCardForm').addEventListener('submit', (e) => {
             e.preventDefault();
             state.flashcards.unshift({ id: 'c' + Date.now(), deck: $('#fcDeck').value.trim(), front: $('#fcFront').value.trim(), back: $('#fcBack').value.trim(), ease: 1, nextLabel: 'Due today' });
-            pushNotification({ color: '#c084fc', text: `Flashcard added to <strong>${escapeHtml($('#fcDeck').value.trim())}</strong>. Ready to review!`, label: 'Cards →', go: 'flashcards', autoOpen: true });
+            pushNotification({ color: '#c084fc', text: `Flashcard added to <strong>${escapeHtml($('#fcDeck').value.trim())}</strong>. Ready to review!`, label: 'Cards', go: 'flashcards', autoOpen: true });
             toast('Flashcard added!', 'ok'); renderFlashcards(el);
           });
           $$('[data-del-card]', body).forEach(b => b.addEventListener('click', () => {
             state.flashcards = state.flashcards.filter(c => c.id !== b.dataset.delCard);
             save(); renderFlashcards(el);
+          }));
+        } else if (fcTab === 'flowchart') {
+          const createFormHtml = `
+            <form class="glass-sm stack" id="flowCreateForm" style="padding:14px;gap:10px;border:1px solid var(--border);border-radius:14px;">
+              <div class="row-between" style="flex-wrap:wrap;gap:8px;">
+                <strong style="font-size:14px;">Create Flowchart</strong>
+                <span class="small muted">${fcFlowDraftRows.length} line${fcFlowDraftRows.length === 1 ? '' : 's'}</span>
+              </div>
+              <input class="input" id="flowDeckInput" placeholder="Topic name (e.g. Ohm's Law)" value="${escapeHtml(fcFlowDraftTopic)}" required />
+              <div class="stack" id="flowDraftRowsWrap" style="gap:8px;">
+                ${fcFlowDraftRows.map((r, i) => `
+                  <div class="row" style="gap:8px;flex-wrap:wrap;">
+                    <input class="input" style="flex:1;min-width:140px;" data-frow-front="${i}" placeholder="Step ${i + 1} / Question" value="${escapeHtml(r.front)}" />
+                    <input class="input" style="flex:1;min-width:140px;" data-frow-back="${i}" placeholder="Answer / Detail" value="${escapeHtml(r.back)}" />
+                    ${fcFlowDraftRows.length > 1 ? `<button class="btn btn-danger btn-sm" type="button" data-frow-del="${i}" aria-label="Remove line">✕</button>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+              <div class="row" style="flex-wrap:wrap;gap:8px;">
+                <button class="btn btn-glass btn-sm" id="flowAddRowBtn" type="button">+ Add 1 more line</button>
+                <button class="btn btn-ghost btn-sm" id="flowResetRowsBtn" type="button">Clear lines</button>
+                <button class="btn btn-primary btn-sm" type="submit">Create Flowchart</button>
+              </div>
+            </form>
+          `;
+          const syncFlowDraftFromDom = () => {
+            if ($('#flowDeckInput', body)) fcFlowDraftTopic = $('#flowDeckInput', body).value;
+            fcFlowDraftRows = fcFlowDraftRows.map((r, i) => ({
+              front: $(`[data-frow-front="${i}"]`, body)?.value ?? r.front,
+              back: $(`[data-frow-back="${i}"]`, body)?.value ?? r.back,
+            }));
+          };
+          const wireFlowCreate = () => {
+            const form = $('#flowCreateForm', body);
+            if (!form) return;
+            const addBtn = $('#flowAddRowBtn', body);
+            if (addBtn) addBtn.addEventListener('click', () => {
+              syncFlowDraftFromDom();
+              fcFlowDraftRows.push({ front: '', back: '' });
+              renderFlashcards(el);
+            });
+            const rstBtn = $('#flowResetRowsBtn', body);
+            if (rstBtn) rstBtn.addEventListener('click', () => {
+              fcFlowDraftTopic = '';
+              fcFlowDraftRows = [{ front: '', back: '' }, { front: '', back: '' }];
+              renderFlashcards(el);
+            });
+            $$('[data-frow-del]', body).forEach(b => b.addEventListener('click', () => {
+              syncFlowDraftFromDom();
+              const idx = Number(b.dataset.frowDel);
+              if (fcFlowDraftRows.length > 1) fcFlowDraftRows.splice(idx, 1);
+              renderFlashcards(el);
+            }));
+            form.addEventListener('submit', (e) => {
+              e.preventDefault();
+              syncFlowDraftFromDom();
+              const deck = fcFlowDraftTopic.trim() || 'Flowchart';
+              const valid = fcFlowDraftRows.filter(r => r.front.trim());
+              if (!valid.length) { toast('Add at least one line.', 'warn'); return; }
+              valid.forEach((r, i) => {
+                state.flashcards.unshift({
+                  id: 'c' + Date.now() + '-' + i,
+                  deck,
+                  front: r.front.trim(),
+                  back: (r.back.trim() || `Step ${i + 1} in ${deck}`),
+                  ease: 1,
+                  nextLabel: 'Due today',
+                });
+              });
+              fcFlowFilter = deck;
+              if (!fcFlowExpandedDecks) fcFlowExpandedDecks = new Set();
+              fcFlowExpandedDecks.add(deck);
+              fcFlowDraftTopic = '';
+              fcFlowDraftRows = [{ front: '', back: '' }, { front: '', back: '' }];
+              save();
+              pushNotification({ color: '#38bdf8', text: `Created flowchart <strong>${escapeHtml(deck)}</strong> (${valid.length} steps).`, label: 'Cards', go: 'flashcards', autoOpen: true });
+              toast(`Flowchart created (${valid.length} nodes)!`, 'ok');
+              renderFlashcards(el);
+            });
+          };
+          if (!state.flashcards.length) {
+            body.innerHTML = `<div class="glass card-pad stack" style="gap:14px;">${createFormHtml}<div class="small muted">Add lines above to build your first flowchart.</div></div>`;
+            wireFlowCreate();
+            return;
+          }
+          const decks = Array.from(new Set(state.flashcards.map(c => c.deck || 'General')));
+          if (!fcFlowExpandedDecks) fcFlowExpandedDecks = new Set(decks);
+          const shownDecks = fcFlowFilter === 'All' ? decks : decks.filter(d => d === fcFlowFilter);
+          body.innerHTML = `
+            <div class="glass card-pad stack" style="gap:14px;">
+              <div class="row-between" style="flex-wrap:wrap;gap:10px;">
+                <div>
+                  <h3 style="margin:0;">Study Flowchart</h3>
+                  <span class="small muted">Tap a topic to expand concepts and answers</span>
+                </div>
+                <div class="row" style="flex-wrap:wrap;gap:6px;">
+                  <button class="btn btn-glass btn-sm" id="flowExpandAllBtn" type="button">Expand all</button>
+                  <button class="btn btn-glass btn-sm" id="flowCollapseAllBtn" type="button">Collapse all</button>
+                </div>
+              </div>
+              ${createFormHtml}
+              <div class="row" style="flex-wrap:wrap;gap:6px;">
+                ${['All', ...decks].map(d => `<button class="btn ${fcFlowFilter === d ? 'btn-primary' : 'btn-glass'} btn-sm" data-flow-filter="${escapeHtml(d)}" type="button">${escapeHtml(d)}</button>`).join('')}
+              </div>
+              <div class="nlm-flow">
+                <div class="nlm-root">${escapeHtml(state.user.syllabus)} · ${state.flashcards.length} Cards</div>
+                <div class="nlm-branches">
+                  ${shownDecks.map(deck => {
+                    const cards = state.flashcards.filter(c => (c.deck || 'General') === deck);
+                    const isOpen = fcFlowExpandedDecks.has(deck);
+                    return `
+                      <div class="nlm-branch">
+                        <button class="nlm-deck-btn" data-flow-deck="${escapeHtml(deck)}" type="button">
+                          <span>${escapeHtml(deck)}</span>
+                          <span class="pill pill-accent">${cards.length}</span>
+                        </button>
+                        ${isOpen ? `
+                          <div class="nlm-children">
+                            ${cards.map(c => {
+                              const cardOpen = fcFlowOpenCard === c.id;
+                              return `
+                                <div class="nlm-node ${cardOpen ? 'open' : ''}" data-flow-card="${escapeHtml(c.id)}" role="button" tabindex="0">
+                                  <div style="font-weight:600;">${escapeHtml(c.front)}</div>
+                                  ${cardOpen ? `
+                                    <div class="nlm-answer">
+                                      <span>${escapeHtml(c.back)}</span>
+                                      <button class="btn btn-primary btn-sm" style="width:fit-content;" data-jump-card="${escapeHtml(c.id)}" type="button">Study this card</button>
+                                    </div>
+                                  ` : `<div class="small muted" style="margin-top:4px;">Tap for answer</div>`}
+                                </div>
+                              `;
+                            }).join('')}
+                          </div>
+                        ` : ''}
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+          wireFlowCreate();
+          $('#flowExpandAllBtn', body).addEventListener('click', () => { fcFlowExpandedDecks = new Set(decks); renderFlashcards(el); });
+          $('#flowCollapseAllBtn', body).addEventListener('click', () => { fcFlowExpandedDecks = new Set(); fcFlowOpenCard = null; renderFlashcards(el); });
+          $$('[data-flow-filter]', body).forEach(b => b.addEventListener('click', () => { fcFlowFilter = b.dataset.flowFilter; renderFlashcards(el); }));
+          $$('[data-flow-deck]', body).forEach(b => b.addEventListener('click', () => {
+            const d = b.dataset.flowDeck;
+            if (fcFlowExpandedDecks.has(d)) fcFlowExpandedDecks.delete(d); else fcFlowExpandedDecks.add(d);
+            renderFlashcards(el);
+          }));
+          $$('[data-flow-card]', body).forEach(n => n.addEventListener('click', (e) => {
+            if (e.target.closest('[data-jump-card]')) return;
+            const cid = n.dataset.flowCard;
+            fcFlowOpenCard = fcFlowOpenCard === cid ? null : cid;
+            renderFlashcards(el);
+          }));
+          $$('[data-jump-card]', body).forEach(b => b.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const idx = state.flashcards.findIndex(c => c.id === b.dataset.jumpCard);
+            if (idx >= 0) { fcIdx = idx; fcFlipped = false; fcTab = 'study'; renderFlashcards(el); }
           }));
         } else {
           if (!matchState) initMatchGame();
@@ -3510,7 +3853,7 @@
             e.preventDefault();
             const taskName = $('#taskTitle').value.trim();
             state.tasks.unshift({ id: 't' + Date.now(), title: taskName, subject: $('#taskSubj').value.trim(), priority: $('#taskPrio').value, done: false });
-            pushNotification({ color: 'var(--warn)', text: `New task added: <strong>${escapeHtml(taskName)}</strong>. Complete it today!`, label: 'Tasks →', go: 'planner:todo', autoOpen: true });
+            pushNotification({ color: 'var(--warn)', text: `New task added: <strong>${escapeHtml(taskName)}</strong>. Complete it today!`, label: 'Tasks', go: 'planner:todo', autoOpen: true });
             toast('Task added!', 'ok'); renderPlanner(el);
           });
           $$('[data-ttog]', body).forEach(b => b.addEventListener('click', () => {
@@ -3662,14 +4005,14 @@
       // ================== 7. MODEL PAPERS (STRICTLY SCERT Kerala & CBSE) ==================
       const PAPERS = [
         { id: 'scert-1', board: 'SCERT Kerala', cat: 'Model Papers', title: 'SCERT Model Question Papers', desc: 'Official Kerala SCERT model exam papers & answer keys.', url: 'https://scert.kerala.gov.in/?s=MODEL+QUESTIONS' },
-        { id: 'scert-2', board: 'SCERT Kerala', cat: 'Question Pool', title: 'SCERT Question Pool', desc: 'Official question bank for SSLC, Plus One & Plus Two.', url: 'https://questionpool.scert.kerala.gov.in/' },
+        { id: 'scert-2', board: 'SCERT Kerala', cat: 'Question Pool', title: 'SCERT Question Pool', desc: 'Official SCERT Kerala question bank for Classes 5–10.', url: 'https://questionpool.scert.kerala.gov.in/' },
         { id: 'scert-3', board: 'SCERT Kerala', cat: 'Textbooks', title: 'SCERT Textbooks Portal', desc: 'Download prescribed Kerala state curriculum textbooks.', url: 'https://scert.kerala.gov.in/' },
         { id: 'cbse-1', board: 'CBSE', cat: 'Model Papers', title: 'CBSE Sample Question Papers', desc: 'Official CBSE Class 10 & 12 SQPs with marking schemes.', url: 'https://cbseacademic.nic.in/SQP_CLASSX_2024-25.html' },
         { id: 'cbse-2', board: 'CBSE', cat: 'Syllabus', title: 'CBSE Curriculum & Syllabus', desc: 'Latest CBSE academic curriculum outlines and weightage.', url: 'https://cbseacademic.nic.in/curriculum.html' },
         { id: 'cbse-3', board: 'CBSE', cat: 'Question Pool', title: 'CBSE Question Bank', desc: 'Official competency-based questions and case-study sets.', url: 'https://cbseacademic.nic.in/qbclass10.html' },
         { id: 'cbse-4', board: 'CBSE', cat: 'Previous Papers', title: 'CBSE Previous Year Papers', desc: 'Board exam archive papers directly from CBSE portal.', url: 'https://www.cbse.gov.in/cbsenew/question-paper.html' },
         { id: 'cbse-5', board: 'CBSE', cat: 'Marking Scheme', title: 'CBSE Marking Schemes', desc: 'Official step-wise marking rubrics for board answers.', url: 'https://cbseacademic.nic.in/' },
-        { id: 'cbse-6', board: 'CBSE', cat: 'Revision Notes', title: 'CBSE Exam Practice Portal', desc: 'Subject-wise academic circulars & model tests.', url: 'https://cbseacademic.nic.in/SQP_CLASSXII_2024-25.html' },
+        { id: 'cbse-6', board: 'CBSE', cat: 'Revision Notes', title: 'CBSE Exam Practice Portal', desc: 'Subject-wise academic circulars & model tests for Classes 5–10.', url: 'https://cbseacademic.nic.in/SQP_CLASSX_2024-25.html' },
       ];
       let paperBoard = state.user.syllabus;
 
@@ -3684,7 +4027,7 @@
           <div class="stack" style="gap:18px;">
             <div class="row-between">
               <span class="pill pill-accent">${escapeHtml(state.user.syllabus)} · ${escapeHtml(state.user.classLevel)}</span>
-              <span class="small muted">Sources match your profile syllabus</span>
+              <span class="small muted">Matched to your syllabus</span>
             </div>
             <div class="grid-3">
               ${list.map(p => {
@@ -3701,7 +4044,7 @@
                     <select class="select" data-pst="${p.id}" style="padding:8px 10px;font-size:12.5px;">
                       ${['Not Started', 'Practicing', 'Completed'].map(s => `<option ${st === s ? 'selected' : ''}>${s}</option>`).join('')}
                     </select>
-                    <a class="btn btn-primary btn-sm" href="${p.url}" target="_blank" rel="noopener noreferrer">Open official resource ↗</a>
+                    <a class="btn btn-primary btn-sm" href="${p.url}" target="_blank" rel="noopener noreferrer">Open official resource</a>
                   </div>
                 `;
               }).join('')}
@@ -3725,11 +4068,11 @@
         { id: 'scert-pyq-2025', board: 'SCERT Kerala', cls: 'Class 10', subject: 'Physics', year: '2025', title: 'SSLC Physics Public Exam Paper 2025', marks: '40 Marks', url: 'https://scert.kerala.gov.in/?s=MODEL+QUESTIONS' },
         { id: 'scert-pyq-2024', board: 'SCERT Kerala', cls: 'Class 10', subject: 'Maths', year: '2024', title: 'SSLC Mathematics Board Paper 2024', marks: '80 Marks', url: 'https://questionpool.scert.kerala.gov.in/' },
         { id: 'scert-pyq-2023', board: 'SCERT Kerala', cls: 'Class 10', subject: 'Biology', year: '2023', title: 'SSLC Biology Previous Paper 2023', marks: '40 Marks', url: 'https://scert.kerala.gov.in/?s=MODEL+QUESTIONS' },
-        { id: 'scert-pyq-2022', board: 'SCERT Kerala', cls: 'Class 12', subject: 'Chemistry', year: '2024', title: 'Plus Two Chemistry Board Paper 2024', marks: '60 Marks', url: 'https://questionpool.scert.kerala.gov.in/' },
+        { id: 'scert-pyq-2022', board: 'SCERT Kerala', cls: 'Class 9', subject: 'Chemistry', year: '2024', title: 'Class 9 Chemistry Model Paper 2024', marks: '40 Marks', url: 'https://questionpool.scert.kerala.gov.in/' },
         { id: 'cbse-pyq-2025', board: 'CBSE', cls: 'Class 10', subject: 'Maths', year: '2025', title: 'CBSE Class 10 Maths (Standard) Paper 2025', marks: '80 Marks', url: 'https://www.cbse.gov.in/cbsenew/question-paper.html' },
         { id: 'cbse-pyq-2024', board: 'CBSE', cls: 'Class 10', subject: 'Physics', year: '2024', title: 'CBSE Class 10 Science Board Paper 2024', marks: '80 Marks', url: 'https://www.cbse.gov.in/cbsenew/question-paper.html' },
         { id: 'cbse-pyq-2023', board: 'CBSE', cls: 'Class 10', subject: 'English', year: '2023', title: 'CBSE Class 10 English Previous Paper 2023', marks: '80 Marks', url: 'https://cbseacademic.nic.in/SQP_CLASSX_2024-25.html' },
-        { id: 'cbse-pyq-12', board: 'CBSE', cls: 'Class 12', subject: 'Chemistry', year: '2024', title: 'CBSE Class 12 Chemistry Board Paper 2024', marks: '70 Marks', url: 'https://cbseacademic.nic.in/SQP_CLASSXII_2024-25.html' },
+        { id: 'cbse-pyq-12', board: 'CBSE', cls: 'Class 9', subject: 'Chemistry', year: '2024', title: 'CBSE Class 9 Science Practice Paper 2024', marks: '80 Marks', url: 'https://cbseacademic.nic.in/SQP_CLASSX_2024-25.html' },
       ];
 
       const IMP_QS = [
@@ -3793,7 +4136,7 @@
                       </div>
                       <h3 style="font-size:16.5px;">${escapeHtml(p.title)}</h3>
                       <div class="small muted">${escapeHtml(p.cls)} · ${escapeHtml(p.marks)}</div>
-                      <a class="btn btn-primary btn-sm" href="${p.url}" target="_blank" rel="noopener noreferrer">Open paper source ↗</a>
+                      <a class="btn btn-primary btn-sm" href="${p.url}" target="_blank" rel="noopener noreferrer">Open paper source</a>
                     </div>
                   `;
                 }).join('') || '<div class="glass card-pad muted">No papers match that subject filter yet.</div>'}
@@ -3974,14 +4317,14 @@
             state.xp -= item.cost;
             state.streakShields = (state.streakShields || 0) + 1;
             state.xpLog.unshift({ text: `Bought ${item.name}`, delta: `-${item.cost} XP` });
-            pushNotification({ color: 'var(--ok)', text: `🛡️ You unlocked a <strong>Streak Freeze Shield</strong>!`, label: 'Rewards →', go: 'rewards', autoOpen: false });
+            pushNotification({ color: 'var(--ok)', text: `🛡️ You unlocked a <strong>Streak Freeze Shield</strong>!`, label: 'Rewards', go: 'rewards', autoOpen: false });
             save(); toast('Streak Shield added!', 'ok'); renderRewards(el); return;
           }
 
           if (state.unlockedRewards.includes(item.id)) {
             if (item.type === 'mood') state.equippedMood = item.value;
             if (item.type === 'frame') state.equippedFrame = item.value;
-            applyMood(); syncSyllabusUI(); save(); toast(`Equipped ${item.name}!`, 'ok'); renderRewards(el); return;
+            applyTheme(); syncSyllabusUI(); save(); toast(`Equipped ${item.name}!`, 'ok'); renderRewards(el); return;
           }
 
           if (state.xp < item.cost) { toast(`Need ${item.cost - state.xp} more XP to unlock`, 'err'); return; }
@@ -3990,8 +4333,8 @@
           if (item.type === 'mood') state.equippedMood = item.value;
           if (item.type === 'frame') state.equippedFrame = item.value;
           state.xpLog.unshift({ text: `Unlocked ${item.name}`, delta: `-${item.cost} XP` });
-          applyMood(); syncSyllabusUI(); save();
-          pushNotification({ color: 'var(--ok)', text: `Unlocked & equipped <strong>${escapeHtml(item.name)}</strong>!`, label: 'Rewards →', go: 'rewards', autoOpen: false });
+          applyTheme(); syncSyllabusUI(); save();
+          pushNotification({ color: 'var(--ok)', text: `Unlocked & equipped <strong>${escapeHtml(item.name)}</strong>!`, label: 'Rewards', go: 'rewards', autoOpen: false });
           toast(`Unlocked ${item.name}!`, 'ok');
           renderRewards(el);
         }));
@@ -4006,7 +4349,7 @@
               <h3>Student Profile</h3>
               <div class="field"><label for="pName">Display Name</label><input class="input" id="pName" value="${escapeHtml(state.user.name)}" required /></div>
               <div class="grid-2">
-                <div class="field"><label for="pClass">Class</label><select class="select" id="pClass">${['Class 8', 'Class 9', 'Class 10', 'Class 11', 'Class 12'].map(c => `<option ${state.user.classLevel === c ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
+                <div class="field"><label for="pClass">Class</label><select class="select" id="pClass">${['Class 5', 'Class 6', 'Class 7', 'Class 8', 'Class 9', 'Class 10'].map(c => `<option ${state.user.classLevel === c ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
                 <div class="field"><label for="pSyl">Syllabus</label><select class="select" id="pSyl"><option value="SCERT Kerala" ${state.user.syllabus === 'SCERT Kerala' ? 'selected' : ''}>SCERT Kerala</option><option value="CBSE" ${state.user.syllabus === 'CBSE' ? 'selected' : ''}>CBSE</option></select></div>
               </div>
               <div class="grid-2">
@@ -4019,7 +4362,7 @@
             <div class="stack">
               <div class="glass card-pad stack">
                 <div class="row-between"><h3>Study Consistency</h3><span class="pill pill-ok">🔥 ${state.user.streak} days</span></div>
-                <p class="small muted" style="margin:0;">Each colored square represents one day of study. <strong>Gray</strong> means no study logged yet, while brighter <strong>indigo, cyan, and green</strong> squares mean more focused minutes completed that day.</p>
+                <p class="small muted" style="margin:0;">Gray = no study. Brighter color = more study minutes.</p>
                 <div class="heatmap">${hm.map((v, idx) => `<div class="hm-cell ${v ? 'hm-' + v : ''}" title="Day ${idx + 1}: ${v === 0 ? 'No activity' : v * 15 + '+ min studied'}"></div>`).join('')}</div>
                 <div class="hm-legend">
                   <span>Less</span>
@@ -4034,7 +4377,7 @@
               ${state.isDemo ? `
                 <div class="glass card-pad stack">
                   <h3>Demo Controls</h3>
-                  <p class="small muted" style="margin:0;">You are exploring Demo Mode. Reset sample data or sign in to save your real progress.</p>
+                  <p class="small muted" style="margin:0;">Demo mode active. Reset sample data anytime.</p>
                   <div class="row">
                     <button class="btn btn-danger btn-sm" id="resetDataBtn">Reset Demo Data</button>
                   </div>
@@ -4042,7 +4385,7 @@
               ` : `
                 <div class="glass card-pad stack">
                   <h3>Account Session</h3>
-                  <p class="small muted" style="margin:0;">Signed in as <strong>${escapeHtml(state.user.email)}</strong>. Your notes, flashcards, tasks, XP, and streaks stay saved to your account automatically.</p>
+                  <p class="small muted" style="margin:0;">Signed in as <strong>${escapeHtml(state.user.email)}</strong>. Progress saves automatically.</p>
                   <div class="row">
                     ${state.user?.role === 'admin' ? '<button class="btn btn-primary btn-sm" id="openAdminFromProfile">Open Admin Dashboard</button>' : ''}
                     <button class="btn btn-glass btn-sm" id="profileSignOutBtn">Sign out</button>
@@ -4138,7 +4481,7 @@
                   <span class="pill ${sbClient ? 'pill-ok' : 'pill-warn'}">${sbClient ? 'Supabase Connected' : 'Local Fallback'}</span>
                 </div>
                 <h2 style="margin:8px 0 2px;font-size:22px;">Control Center</h2>
-                <p class="small muted" style="margin:0;">Manage registered students, publish SCERT Kerala / CBSE study sources, and toggle app features live.</p>
+                <p class="small muted" style="margin:0;">Manage users, study sources, and features.</p>
               </div>
               <button class="btn btn-glass btn-sm" id="adminRefreshBtn">${adminLoading ? 'Refreshing…' : '↻ Refresh from Supabase'}</button>
             </div>
@@ -4218,7 +4561,7 @@
                     <div class="field"><label for="arCat">Category</label><select class="select" id="arCat"><option value="Model Paper">Model Paper</option><option value="PYQ">PYQ</option><option value="Important Q">Important Q</option><option value="Formula">Formula</option></select></div>
                   </div>
                   <div class="grid-2">
-                    <div class="field"><label for="arClass">Class</label><select class="select" id="arClass"><option>Class 8</option><option>Class 9</option><option selected>Class 10</option><option>Class 11</option><option>Class 12</option></select></div>
+                    <div class="field"><label for="arClass">Class</label><select class="select" id="arClass"><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option selected>Class 10</option></select></div>
                     <div class="field"><label for="arSubj">Subject</label><input class="input" id="arSubj" placeholder="Physics, Maths…" value="Physics" required /></div>
                   </div>
                   <div class="field"><label for="arTitle">Title / Question</label><input class="input" id="arTitle" placeholder="e.g. SSLC Physics Model Paper 2026" required /></div>
